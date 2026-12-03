@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto você economiza com energia solar? | Demonstração PremiaPão</title>
+<meta name="description" content="Coloque o valor da sua conta de luz e veja quanto economizaria com energia solar.">
+<style>
+  :root{--esc:#0f3b2e;--sol:#ffb703;--fundo:#f5f6f1;--texto:#17231d;--cinza:#5f6b64}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.45}
+  header{background:var(--esc);color:#fff;padding:20px 18px 24px}
+  .marca{font-weight:800;letter-spacing:.06em;font-size:13px;color:var(--sol)}
+  h1{margin:8px 0 6px;font-size:25px;line-height:1.2}
+  header p{margin:0;opacity:.85;font-size:15px}
+  main{max-width:560px;margin:0 auto;padding:16px}
+  .box{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .box h2{font-size:16px;margin:0 0 10px}
+  .km{display:flex;align-items:center;gap:12px}
+  .km input{flex:1;accent-color:var(--sol)}
+  .km b{font-size:22px;min-width:96px;text-align:right}
+  .res{background:var(--esc);color:#fff;border-radius:16px;padding:20px;text-align:center}
+  .res .lbl{opacity:.85;font-size:14px}
+  .res .eco{font-size:44px;font-weight:800;color:var(--sol);line-height:1.1;margin:6px 0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;text-align:left}
+  .grid div{background:rgba(255,255,255,.08);border-radius:10px;padding:10px;font-size:13px}
+  .grid b{display:block;font-size:18px;margin-top:2px}
+  details{font-size:14px;color:var(--cinza)}
+  details summary{cursor:pointer;font-weight:600;color:var(--texto)}
+  details label{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:10px}
+  details input{width:100px;padding:6px;border:1px solid #d3d9d5;border-radius:8px;font-size:15px;text-align:right}
+  .btn{display:block;width:100%;text-align:center;padding:15px;border-radius:12px;font-size:16px;font-weight:700;text-decoration:none;margin-top:12px;background:var(--sol);color:var(--esc)}
+  .aviso{font-size:12.5px;color:var(--cinza);margin-top:12px}
+  footer{text-align:center;font-size:12px;color:var(--cinza);padding:16px 16px 28px}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">SUA MARCA AQUI · ENERGIA SOLAR</div>
+  <h1>Quanto você economiza com energia solar?</h1>
+  <p>Arraste até o valor da sua conta de luz.</p>
+</header>
+<main>
+  <div class="box">
+    <h2>Quanto vem a sua conta de luz por mês?</h2>
+    <div class="km"><input type="range" id="conta" min="150" max="1500" step="10" value="400"><b id="contav"></b></div>
+  </div>
+
+  <div class="res">
+    <div class="lbl">Você economizaria por mês</div>
+    <div class="eco" id="eco"></div>
+    <div class="grid">
+      <div>Conta com solar<b id="nova"></b></div>
+      <div>Em um ano<b id="ano"></b></div>
+      <div>Tamanho do sistema<b id="kwp"></b></div>
+      <div>Se paga em<b id="pay"></b></div>
+    </div>
+  </div>
+
+  <a class="btn" id="sim" target="_blank" rel="noopener">Quero uma simulação com a minha conta</a>
+
+  <div class="box" style="margin-top:12px">
+    <details>
+      <summary>Ajustar os valores da conta</summary>
+      <label>Tarifa de energia (R$ por kWh)<input id="tar" type="number" step="0.01" value="0.95"></label>
+      <label>Consumo mínimo da ligação (kWh)<input id="min" type="number" step="10" value="50"></label>
+      <label>Cada kWp gera por mês (kWh)<input id="ger" type="number" step="5" value="120"></label>
+      <label>Custo instalado (R$ por kWp)<input id="cus" type="number" step="100" value="3800"></label>
+    </details>
+    <p class="aviso">Estimativa rápida, sem valor de proposta. A conta considera que sempre fica a taxa mínima da ligação e uma parte da tarifa que continua sendo cobrada (por isso a economia não chega a 100%). O valor certo depende do telhado, da sombra e da sua conta. Nenhum dado seu é gravado.</p>
+  </div>
+</main>
+<footer>Anúncio de demonstração · PremiaPão Indaiatuba</footer>
+<script>
+const $=id=>document.getElementById(id);
+const brl=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
+function calc(){
+  const conta=+$('conta').value,tar=+$('tar').value||0.95,min=+$('min').value||0,ger=+$('ger').value||120,cus=+$('cus').value||3800;
+  $('contav').textContent=brl(conta);
+  const cons=conta/tar,comp=Math.max(0,cons-min);
+  const eco=Math.round(comp*tar*0.85),nova=conta-eco;
+  const kwp=Math.max(1,Math.ceil(comp/ger*10)/10),inv=kwp*cus;
+  const anos=eco>0?inv/(eco*12):0;
+  $('eco').textContent=brl(eco);$('nova').textContent=brl(nova);$('ano').textContent=brl(eco*12);
+  $('kwp').textContent=kwp.toLocaleString('pt-BR')+' kWp';
+  $('pay').textContent=anos?('~'+anos.toLocaleString('pt-BR',{maximumFractionDigits:1})+' anos'):'—';
+  const msg='Oi! Vi no saquinho de pão e simulei energia solar: minha conta vem uns '+brl(conta)+' por mês e daria pra economizar uns '+brl(eco)+'. Quero uma simulação com a minha conta.';
+  $('sim').href='https://wa.me/5519999007766?text='+encodeURIComponent(msg);
+}
+document.querySelectorAll('input').forEach(i=>i.oninput=calc);
+calc();
+</script>
+</body>
+</html>
