@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checklist de segurança do seu condomínio | AL2</title>
+<meta name="description" content="Responda 8 perguntas rápidas e veja como está a segurança do seu condomínio.">
+<style>
+  :root{--azul:#0f2a4a;--azul2:#1d4f8a;--fundo:#f4f6f9;--texto:#1b2430;--cinza:#5d6b7a;--verde:#1f8a4c;--amarelo:#c98a00;--vermelho:#b3392f}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.45}
+  header{background:var(--azul);color:#fff;padding:22px 18px 26px}
+  header .marca{font-weight:800;letter-spacing:.08em;font-size:13px;opacity:.85}
+  header h1{margin:8px 0 6px;font-size:24px;line-height:1.2}
+  header p{margin:0;opacity:.9;font-size:15px}
+  main{max-width:560px;margin:0 auto;padding:16px}
+  .q{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .q .n{font-size:12px;color:var(--cinza);font-weight:700}
+  .q h2{font-size:16px;margin:4px 0 12px;font-weight:650}
+  .ops{display:flex;gap:8px}
+  .ops button{flex:1;padding:12px 4px;border:1.5px solid #cfd7e2;background:#fff;border-radius:10px;font-size:15px;color:var(--texto)}
+  .ops button.on{border-color:var(--azul2);background:var(--azul2);color:#fff;font-weight:700}
+  .btn{display:block;width:100%;text-align:center;padding:15px;border-radius:12px;border:0;font-size:16px;font-weight:700;text-decoration:none;margin-top:10px}
+  .prim{background:var(--azul);color:#fff}
+  .prim:disabled{opacity:.4}
+  .wpp{background:#1f8a4c;color:#fff}
+  .sec{background:#fff;color:var(--azul);border:1.5px solid var(--azul)}
+  #res{display:none}
+  .nota{background:#fff;border-radius:14px;padding:20px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .nota .num{font-size:52px;font-weight:800;line-height:1}
+  .nota .de{color:var(--cinza)}
+  .nota h2{margin:10px 0 6px;font-size:20px}
+  .pontos{background:#fff;border-radius:14px;padding:16px;margin-top:12px}
+  .pontos h3{margin:0 0 8px;font-size:16px}
+  .pontos li{margin-bottom:6px}
+  .aviso{font-size:12.5px;color:var(--cinza);margin-top:18px}
+  footer{text-align:center;font-size:12px;color:var(--cinza);padding:20px 16px 30px}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">AL2 · VIGILÂNCIA · PORTARIA · LIMPEZA</div>
+  <h1>Como está a segurança do seu condomínio?</h1>
+  <p>8 perguntas rápidas. O resultado sai na hora, e você pode mandar pro seu síndico.</p>
+</header>
+<main>
+  <div id="quiz"></div>
+  <button class="btn prim" id="ver" disabled>Ver o resultado</button>
+
+  <section id="res">
+    <div class="nota">
+      <div class="num" id="num"></div>
+      <div class="de">de 16 pontos</div>
+      <h2 id="tit"></h2>
+      <div id="txt"></div>
+    </div>
+    <div class="pontos" id="pontos"></div>
+    <a class="btn wpp" id="sind" target="_blank" rel="noopener">Mandar o resultado pro meu síndico</a>
+    <a class="btn sec" id="al2" target="_blank" rel="noopener">Falar com a AL2</a>
+    <button class="btn sec" id="refazer" type="button">Refazer</button>
+    <p class="aviso">Este checklist é informativo. Ele não avalia nenhuma empresa nem substitui uma visita técnica. Nenhuma resposta sua é gravada ou enviada pra ninguém.</p>
+  </section>
+</main>
+<footer>Grupo AL2 · Indaiatuba/SP · mais de 20 anos em segurança, portaria e limpeza</footer>
+
+<script>
+const Q=[
+ ["A portaria confirma com o morador antes de liberar visita ou prestador de serviço?","Liberação de visitantes sem confirmação com o morador"],
+ ["As entregas ficam na portaria, sem o entregador entrar no condomínio?","Recebimento de entregas"],
+ ["A entrada de pedestres e de carros tem controle (tag, biometria ou porta dupla)?","Controle de acesso de pedestres e veículos"],
+ ["As câmeras cobrem as entradas e gravam bem à noite?","Câmeras nas entradas e à noite"],
+ ["Tem ronda ou vigilância no período da noite?","Ronda e vigilância noturna"],
+ ["A equipe da portaria tem treinamento e sabe o que fazer numa emergência?","Treinamento e procedimento de emergência"],
+ ["A limpeza e a manutenção das áreas comuns seguem uma rotina combinada?","Rotina de limpeza e manutenção"],
+ ["Os moradores sabem a quem chamar quando acontece alguma coisa?","Canal claro pra ocorrências"]
+];
+const OPS=[["Sim",2],["Não sei",1],["Não",0]];
+const resp=new Array(Q.length).fill(null);
+const quiz=document.getElementById('quiz');
+Q.forEach((q,i)=>{
+  const d=document.createElement('div');d.className='q';
+  d.innerHTML='<div class="n">'+(i+1)+' de '+Q.length+'</div><h2>'+q[0]+'</h2><div class="ops"></div>';
+  const ops=d.querySelector('.ops');
+  OPS.forEach(([t,v])=>{
+    const b=document.createElement('button');b.type='button';b.textContent=t;
+    b.onclick=()=>{resp[i]=v;ops.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+      document.getElementById('ver').disabled=resp.includes(null);};
+    ops.appendChild(b);
+  });
+  quiz.appendChild(d);
+});
+document.getElementById('ver').onclick=()=>{
+  const total=resp.reduce((a,b)=>a+b,0);
+  const fracos=Q.filter((q,i)=>resp[i]<2).map(q=>q[1]);
+  let tit,txt;
+  if(total>=13){tit='Seu condomínio está bem cuidado';txt='Vale manter a rotina e revisar de tempos em tempos.';}
+  else if(total>=8){tit='Tem pontos que valem uma conversa';txt='Nada pra se assustar. Mas levar esses pontos pro síndico ajuda a decidir o que melhorar.';}
+  else{tit='Vale avaliar a segurança com calma';txt='Vários pontos ficaram em aberto. Uma conversa com o síndico é um bom começo.';}
+  document.getElementById('num').textContent=total;
+  document.getElementById('tit').textContent=tit;
+  document.getElementById('txt').textContent=txt;
+  const p=document.getElementById('pontos');
+  p.innerHTML=fracos.length?'<h3>Pontos pra conversar</h3><ul>'+fracos.map(f=>'<li>'+f+'</li>').join('')+'</ul>':'<h3>Nenhum ponto em aberto 👏</h3>';
+  const link=location.href.split('#')[0];
+  let msg='Oi! Fiz um checklist rápido de segurança do nosso condomínio e deu '+total+' de 16.';
+  if(fracos.length)msg+='\n\nPontos que vale a gente conversar:\n'+fracos.map(f=>'• '+f).join('\n');
+  msg+='\n\nSe quiser fazer também, é bem rápido: '+link;
+  document.getElementById('sind').href='https://wa.me/?text='+encodeURIComponent(msg);
+  const m2='Oi, fiz o checklist de segurança do condomínio (vi no saquinho de pão) e deu '+total+' de 16. Queria conversar sobre o meu condomínio.';
+  document.getElementById('al2').href='https://wa.me/5519974212007?text='+encodeURIComponent(m2);
+  document.getElementById('quiz').style.display='none';
+  document.getElementById('ver').style.display='none';
+  document.getElementById('res').style.display='block';
+  window.scrollTo(0,0);
+};
+document.getElementById('refazer').onclick=()=>location.reload();
+</script>
+</body>
+</html>
