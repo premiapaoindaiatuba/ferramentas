@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veja os móveis na sua casa | Demonstração PremiaPão</title>
+<meta name="description" content="Aponte o celular pro chão e veja o sofá em tamanho real na sua casa.">
+<script type="module" src="model-viewer.min.js"></script>
+<style>
+  :root{--esc:#3a2a1f;--ac:#c8955a;--fundo:#f6f1ea;--texto:#2b211a;--cinza:#7a6a5d}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.45}
+  header{background:var(--esc);color:#fff;padding:20px 18px 22px}
+  .marca{font-weight:800;letter-spacing:.06em;font-size:13px;color:var(--ac)}
+  h1{margin:8px 0 6px;font-size:25px;line-height:1.2}
+  header p{margin:0;opacity:.85;font-size:15px}
+  main{max-width:560px;margin:0 auto;padding:16px}
+  .cat{display:flex;gap:8px;margin-bottom:12px}
+  .cat button{flex:1;padding:10px 4px;border:1.5px solid #d8cbbb;background:#fff;border-radius:12px;font-size:14px;font-weight:600;color:var(--texto)}
+  .cat button span{display:block;font-size:22px}
+  .cat button.on{background:var(--esc);color:#fff;border-color:var(--esc)}
+  model-viewer{width:100%;height:340px;background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .arbtn{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:var(--ac);color:#fff;border:0;border-radius:40px;padding:14px 26px;font-size:17px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap}
+  .cores{display:flex;gap:10px;justify-content:center;margin:14px 0 4px}
+  .cores button{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #cdbfae}
+  .cores button.on{box-shadow:0 0 0 3px var(--esc)}
+  .corlbl{text-align:center;font-size:14px;color:var(--cinza)}
+  .passos{background:#fff;border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15px}
+  .passos ol{margin:6px 0 0;padding-left:20px}
+  .semar{display:none;text-align:center;font-size:14px;color:var(--cinza);margin-top:10px}
+  .btn{display:block;width:100%;text-align:center;padding:15px;border-radius:12px;font-size:16px;font-weight:700;text-decoration:none;margin-top:14px;background:var(--esc);color:#fff}
+  .aviso{font-size:12px;color:var(--cinza);margin-top:14px}
+  footer{text-align:center;font-size:12px;color:var(--cinza);padding:16px 16px 28px}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">SUA MARCA AQUI · MÓVEIS</div>
+  <h1>Veja os móveis na sua casa</h1>
+  <p>Escolha o móvel e veja em tamanho real, antes de sair de casa.</p>
+</header>
+<main>
+  <div class="cat" id="cat">
+    <button data-i="0" class="on"><span>🛋️</span>Sofá</button>
+    <button data-i="1"><span>🪑</span>Poltrona</button>
+    <button data-i="2"><span>🍽️</span>Mesa</button>
+  </div>
+  <model-viewer id="mv" src="sofa.glb" alt="Móvel em 3D" ar ar-modes="webxr quick-look" ar-scale="fixed" ar-placement="floor" camera-controls touch-action="pan-y" shadow-intensity="1" camera-orbit="30deg 75deg auto" variant-name="Champagne">
+    <button slot="ar-button" class="arbtn">📱 Ver na minha sala</button>
+  </model-viewer>
+  <div class="semar" id="semar">Abra esta página no celular pra ver o móvel no chão da sua casa.</div>
+
+  <div class="cores" id="cores"></div>
+  <div class="corlbl" id="corlbl">Cor: Champagne</div>
+
+  <div class="passos"><b>Como funciona</b>
+    <ol><li>Toque em <b>Ver na minha sala</b>.</li><li>Aponte o celular pro chão e mexa devagar.</li><li>O móvel aparece no tamanho real. Dê a volta pra ver de todos os lados.</li></ol>
+  </div>
+
+  <a class="btn" id="loja" target="_blank" rel="noopener">Quero ver esse móvel na loja</a>
+  <p class="aviso">A câmera abre só no seu celular. Nenhuma imagem é gravada ou enviada.</p>
+</main>
+<footer>Anúncio de demonstração · PremiaPão Indaiatuba<br>Modelos 3D: "Glam Velvet Sofa" (Wayfair, Khronos Group, CC BY 4.0) e "Sheen Chair" (Wayfair, Khronos Group, CC0)</footer>
+<script>
+const mv=document.getElementById('mv');
+const M=[
+ {nome:'sofá',src:'sofa.glb',cores:[['Champagne','Champagne','#d8c3a5'],['Navy','Azul marinho','#26324f'],['Gray','Cinza','#8d8f93'],['Black','Preto','#222'],['Pale Pink','Rosa claro','#e8c4c4']]},
+ {nome:'poltrona',src:'poltrona.glb',cores:[['Mango Velvet','Manga','#e0a030'],['Peacock Velvet','Azul pavão','#1f5f6b']]},
+ {nome:'mesa de jantar',src:'mesa.glb',cores:[]}
+];
+let atual=0,cor=null;
+function link(){const c=cor?' (cor '+cor+')':'';document.getElementById('loja').href='https://wa.me/5519999007766?text='+encodeURIComponent('Oi! Vi '+(atual===2?'a ':'o ')+M[atual].nome+c+' na minha casa pelo saquinho de pão. Quero ver na loja.');}
+function cores(){const box=document.getElementById('cores'),lbl=document.getElementById('corlbl');box.innerHTML='';
+  const cs=M[atual].cores; if(!cs.length){cor=null;lbl.textContent='';link();return;}
+  cs.forEach(([v,n,h],k)=>{const b=document.createElement('button');b.style.background=h;b.setAttribute('aria-label',n);if(k===0)b.className='on';
+    b.onclick=()=>{mv.variantName=v;cor=n;box.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');lbl.textContent='Cor: '+n;link();};box.appendChild(b);});
+  cor=cs[0][1];lbl.textContent='Cor: '+cor;link();}
+function escolhe(i){atual=i;mv.src=M[i].src;mv.variantName=M[i].cores.length?M[i].cores[0][0]:null;
+  document.querySelectorAll('#cat button').forEach((b,k)=>b.classList.toggle('on',k===i));cores();}
+document.querySelectorAll('#cat button').forEach(b=>b.onclick=()=>escolhe(+b.dataset.i));
+mv.addEventListener('load',()=>{if(!mv.canActivateAR)document.getElementById('semar').style.display='block';});
+escolhe(0);
+</script>
+</body>
+</html>
