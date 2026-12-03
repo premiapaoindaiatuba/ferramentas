@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qual é o seu nível de inglês? | Demonstração PremiaPão</title>
+<meta name="description" content="Teste rápido de 8 perguntas. Descubra seu nível de inglês em 2 minutos.">
+<style>
+  :root{--az:#1b2a6b;--am:#ffc93c;--fundo:#f4f5fb;--texto:#161a33;--cinza:#5f6480;--ok:#1f9d55;--err:#d64545}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.45}
+  header{background:var(--az);color:#fff;padding:20px 18px 24px}
+  .marca{font-weight:800;letter-spacing:.06em;font-size:13px;color:var(--am)}
+  h1{margin:8px 0 6px;font-size:25px;line-height:1.2}
+  header p{margin:0;opacity:.85;font-size:15px}
+  main{max-width:560px;margin:0 auto;padding:16px}
+  .bar{height:8px;background:#dfe2f0;border-radius:8px;overflow:hidden;margin-bottom:14px}
+  .bar i{display:block;height:100%;width:0;background:var(--am);transition:width .3s}
+  .q{background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .q .n{font-size:12px;color:var(--cinza);font-weight:700}
+  .q h2{font-size:19px;margin:6px 0 14px}
+  .q button{display:block;width:100%;text-align:left;padding:13px 14px;margin-bottom:8px;border:1.5px solid #d7dbec;background:#fff;border-radius:10px;font-size:16px;color:var(--texto)}
+  .q button.ok{border-color:var(--ok);background:#e9f7ef}
+  .q button.err{border-color:var(--err);background:#fdecec}
+  #res{display:none}
+  .nota{background:var(--az);color:#fff;border-radius:16px;padding:22px;text-align:center}
+  .nota .lbl{opacity:.85;font-size:14px}
+  .nota .nivel{font-size:46px;font-weight:800;color:var(--am);line-height:1.1;margin:6px 0}
+  .nota h2{margin:6px 0;font-size:20px}
+  .nota p{margin:0;opacity:.9}
+  .btn{display:block;width:100%;text-align:center;padding:15px;border-radius:12px;font-size:16px;font-weight:700;text-decoration:none;margin-top:12px;border:0}
+  .prim{background:var(--am);color:var(--az)}
+  .sec{background:#fff;color:var(--az);border:1.5px solid var(--az)}
+  .aviso{font-size:12.5px;color:var(--cinza);margin-top:14px}
+  footer{text-align:center;font-size:12px;color:var(--cinza);padding:16px 16px 28px}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">SUA MARCA AQUI · ESCOLA DE IDIOMAS</div>
+  <h1>Qual é o seu nível de inglês?</h1>
+  <p>8 perguntas, 2 minutos. O resultado sai na hora.</p>
+</header>
+<main>
+  <div id="quiz">
+    <div class="bar"><i id="prog"></i></div>
+    <div class="q" id="card"></div>
+  </div>
+  <section id="res">
+    <div class="nota">
+      <div class="lbl">Seu nível estimado</div>
+      <div class="nivel" id="nivel"></div>
+      <h2 id="tit"></h2>
+      <p id="txt"></p>
+    </div>
+    <a class="btn prim" id="aula" target="_blank" rel="noopener">Quero uma aula experimental grátis</a>
+    <a class="btn sec" id="compart" target="_blank" rel="noopener">Desafiar um amigo</a>
+    <button class="btn sec" type="button" onclick="location.reload()">Refazer</button>
+    <p class="aviso">Teste rápido e informativo, não substitui o teste de nivelamento da escola. Nenhuma resposta sua é gravada.</p>
+  </section>
+</main>
+<footer>Anúncio de demonstração · PremiaPão Indaiatuba</footer>
+<script>
+const Q=[
+ ["Complete: \"My name ___ Ana.\"",["is","are","am"],0],
+ ["What does \"I'm hungry\" mean?",["Estou com fome","Estou com frio","Estou cansado"],0],
+ ["Complete: \"She ___ to work every day.\"",["go","goes","going"],1],
+ ["Complete: \"Yesterday I ___ a great movie.\"",["see","saw","seen"],1],
+ ["Complete: \"There aren't ___ apples left.\"",["some","any","much"],1],
+ ["Complete: \"I've lived here ___ 2015.\"",["for","since","during"],1],
+ ["Complete: \"If I ___ more time, I would travel.\"",["have","had","will have"],1],
+ ["Complete: \"By next year, she ___ her degree.\"",["will finish","will have finished","has finished"],1]
+];
+let i=0,acertos=0;
+const card=document.getElementById('card'),prog=document.getElementById('prog');
+function mostra(){
+  prog.style.width=(i/Q.length*100)+'%';
+  const [p,ops,c]=Q[i];
+  card.innerHTML='<div class="n">'+(i+1)+' de '+Q.length+'</div><h2>'+p+'</h2>';
+  ops.forEach((o,k)=>{const b=document.createElement('button');b.type='button';b.textContent=o;
+    b.onclick=()=>{if(card.dataset.lock)return;card.dataset.lock=1;
+      if(k===c){acertos++;b.classList.add('ok')}else{b.classList.add('err');card.querySelectorAll('button')[c].classList.add('ok')}
+      setTimeout(()=>{delete card.dataset.lock;i++;i<Q.length?mostra():fim()},700)};
+    card.appendChild(b)});
+}
+function fim(){
+  prog.style.width='100%';
+  let n,t,x;
+  if(acertos<=2){n='Iniciante';t='Você está começando';x='Com aulas certas, em poucos meses você já se vira em situações do dia a dia.'}
+  else if(acertos<=4){n='Básico';t='Você já tem uma base';x='Dá pra destravar a conversa e ganhar confiança rapidinho.'}
+  else if(acertos<=6){n='Intermediário';t='Você se vira bem';x='Agora é hora de ganhar fluência e falar sem travar.'}
+  else{n='Avançado';t='Mandou muito bem';x='Que tal levar o seu inglês pro nível profissional?'}
+  document.getElementById('nivel').textContent=n;
+  document.getElementById('tit').textContent=t+' ('+acertos+' de 8)';
+  document.getElementById('txt').textContent=x;
+  const msg='Oi! Fiz o teste de inglês do saquinho de pão e deu nível '+n+' ('+acertos+' de 8). Quero agendar uma aula experimental.';
+  document.getElementById('aula').href='https://wa.me/5519999007766?text='+encodeURIComponent(msg);
+  const link=location.href.split('#')[0];
+  document.getElementById('compart').href='https://wa.me/?text='+encodeURIComponent('Fiz um teste de inglês e deu nível '+n+'. Duvido você passar de mim: '+link);
+  document.getElementById('quiz').style.display='none';
+  document.getElementById('res').style.display='block';window.scrollTo(0,0);
+}
+mostra();
+</script>
+</body>
+</html>
