@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto você economiza com uma moto elétrica? | Demonstração PremiaPão</title>
+<meta name="description" content="Calcule em 30 segundos quanto você gasta hoje para se deslocar e quanto gastaria com uma moto elétrica.">
+<style>
+  :root{--esc:#0d2b2b;--verde:#19c37d;--fundo:#f3f6f5;--texto:#13201f;--cinza:#5f6f6d}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.45}
+  header{background:var(--esc);color:#fff;padding:20px 18px 24px}
+  .marca{font-weight:800;letter-spacing:.06em;font-size:13px;color:var(--verde)}
+  h1{margin:8px 0 6px;font-size:25px;line-height:1.2}
+  header p{margin:0;opacity:.85;font-size:15px}
+  main{max-width:560px;margin:0 auto;padding:16px}
+  .box{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .box h2{font-size:16px;margin:0 0 10px}
+  .ops{display:flex;gap:8px;flex-wrap:wrap}
+  .ops button{flex:1;min-width:90px;padding:12px 6px;border:1.5px solid #cfdcd9;background:#fff;border-radius:10px;font-size:15px;color:var(--texto)}
+  .ops button.on{border-color:var(--esc);background:var(--esc);color:#fff;font-weight:700}
+  .km{display:flex;align-items:center;gap:12px}
+  .km input{flex:1;accent-color:var(--verde)}
+  .km b{font-size:22px;min-width:84px;text-align:right}
+  .res{background:var(--esc);color:#fff;border-radius:16px;padding:20px;text-align:center}
+  .res .lbl{opacity:.85;font-size:14px}
+  .res .eco{font-size:44px;font-weight:800;color:var(--verde);line-height:1.1;margin:6px 0}
+  .res .ano{font-size:16px}
+  .comp{display:flex;gap:10px;margin-top:14px}
+  .comp div{flex:1;background:rgba(255,255,255,.08);border-radius:10px;padding:10px;font-size:13px}
+  .comp b{display:block;font-size:18px;margin-top:2px}
+  details{font-size:14px;color:var(--cinza)}
+  details summary{cursor:pointer;font-weight:600;color:var(--texto)}
+  details label{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:10px}
+  details input{width:100px;padding:6px;border:1px solid #cfdcd9;border-radius:8px;font-size:15px;text-align:right}
+  .btn{display:block;width:100%;text-align:center;padding:15px;border-radius:12px;font-size:16px;font-weight:700;text-decoration:none;margin-top:10px;background:var(--verde);color:var(--esc)}
+  .aviso{font-size:12.5px;color:var(--cinza);margin-top:14px}
+  footer{text-align:center;font-size:12px;color:var(--cinza);padding:16px 16px 28px}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">SUA MARCA AQUI · MOTOS ELÉTRICAS</div>
+  <h1>Quanto você economiza com uma moto elétrica?</h1>
+  <p>Responda 2 perguntas e veja na hora.</p>
+</header>
+<main>
+  <div class="box">
+    <h2>1. Como você se desloca hoje?</h2>
+    <div class="ops" id="modo">
+      <button type="button" data-m="carro" class="on">Carro</button>
+      <button type="button" data-m="uber">Aplicativo</button>
+      <button type="button" data-m="onibus">Ônibus</button>
+    </div>
+  </div>
+  <div class="box">
+    <h2>2. Quantos km você roda por dia?</h2>
+    <div class="km"><input type="range" id="km" min="2" max="80" value="20"><b id="kmv">20 km</b></div>
+  </div>
+
+  <div class="res">
+    <div class="lbl">Você economizaria por mês</div>
+    <div class="eco" id="eco">R$ 0</div>
+    <div class="ano" id="ano"></div>
+    <div class="comp">
+      <div>Hoje<b id="hoje"></b></div>
+      <div>Com a moto elétrica<b id="moto"></b></div>
+    </div>
+  </div>
+
+  <a class="btn" id="test" target="_blank" rel="noopener">Quero fazer um test ride</a>
+
+  <div class="box" style="margin-top:12px">
+    <details>
+      <summary>Ajustar os valores da conta</summary>
+      <label>Gasolina (R$ por litro)<input id="gas" type="number" step="0.01" value="6.39"></label>
+      <label>Seu carro faz (km por litro)<input id="kml" type="number" step="0.5" value="11"></label>
+      <label>Aplicativo (R$ por km)<input id="app" type="number" step="0.1" value="2.2"></label>
+      <label>Passagem de ônibus (R$)<input id="pass" type="number" step="0.1" value="5"></label>
+      <label>Energia (R$ por kWh)<input id="kwh" type="number" step="0.01" value="0.95"></label>
+      <label>Moto gasta (kWh a cada 100 km)<input id="cons" type="number" step="0.5" value="3"></label>
+      <label>Dias por mês<input id="dias" type="number" step="1" value="22"></label>
+    </details>
+    <p class="aviso">Valores de referência pra uma conta rápida. A gasolina usa o preço de um posto de Indaiatuba em dezembro de 2026. No ônibus, a conta considera 2 passagens por dia. Ajuste acima pro seu caso. Nenhum dado seu é gravado.</p>
+  </div>
+</main>
+<footer>Anúncio de demonstração · PremiaPão Indaiatuba</footer>
+<script>
+let modo='carro';
+const $=id=>document.getElementById(id);
+const brl=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
+function calc(){
+  const km=+$('km').value,d=+$('dias').value;
+  $('kmv').textContent=km+' km';
+  let hoje;
+  if(modo==='carro')hoje=km/(+$('kml').value)*(+$('gas').value)*d;
+  else if(modo==='uber')hoje=km*(+$('app').value)*d;
+  else hoje=2*(+$('pass').value)*d;
+  const moto=km*(+$('cons').value)/100*(+$('kwh').value)*d;
+  const eco=Math.max(0,hoje-moto);
+  $('eco').textContent=brl(eco);
+  $('ano').textContent='Em um ano: '+brl(eco*12);
+  $('hoje').textContent=brl(hoje)+'/mês';
+  $('moto').textContent=brl(moto)+'/mês';
+  const nome={carro:'carro',uber:'aplicativo',onibus:'ônibus'}[modo];
+  const msg='Oi! Fiz a conta no site: rodo '+km+' km por dia de '+nome+' e economizaria uns '+brl(eco)+' por mês com uma moto elétrica. Quero agendar um test ride.';
+  $('test').href='https://wa.me/5519999007766?text='+encodeURIComponent(msg);
+}
+document.querySelectorAll('#modo button').forEach(b=>b.onclick=()=>{
+  modo=b.dataset.m;document.querySelectorAll('#modo button').forEach(x=>x.classList.remove('on'));b.classList.add('on');calc();});
+document.querySelectorAll('input').forEach(i=>i.oninput=calc);
+calc();
+</script>
+</body>
+</html>
