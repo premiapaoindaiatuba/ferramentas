@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quando acaba a ração do seu cachorro? | Casa do Lavrador Pet</title>
+<title>Quando acaba a ração do seu cachorro ou gato? | Casa do Lavrador Pet</title>
 <meta name="description" content="Descubra em 30 segundos quando acaba o saco de ração e coloque um lembrete na sua agenda.">
 <style>
   :root{--verde:#2f5d3a;--verde2:#3f7a4c;--terra:#c9772f;--fundo:#f6f2ea;--texto:#23211c;--cinza:#6b665c;--borda:#ddd5c6}
@@ -44,7 +44,7 @@
 <body>
 <header>
   <div class="marca">CASA DO LAVRADOR PET</div>
-  <h1>Quando acaba a ração do seu cachorro?</h1>
+  <h1>Quando acaba a ração do seu cachorro ou gato?</h1>
   <p>Responda 3 perguntas e coloque um lembrete na sua agenda.</p>
 </header>
 <main>
@@ -60,7 +60,7 @@
   </div>
 
   <div class="box">
-    <h2>2. Quanto ele come por dia?</h2>
+    <h2>2. Quanto sai de ração por dia?</h2>
     <div class="ops" id="medida">
       <button type="button" data-g="80" class="on">Copo americano<small>cerca de 80 g</small></button>
       <button type="button" data-g="120">Caneca<small>cerca de 120 g</small></button>
@@ -75,7 +75,7 @@
         <b id="qtd">2</b>
         <button type="button" id="mais" aria-label="Mais">+</button>
       </div>
-      <div class="sub" id="qtdTxt">copos por dia, somando todas as refeições e todos os cachorros</div>
+      <div class="sub" id="qtdTxt">copos por dia, somando todas as refeições e todos os bichos</div>
     </div>
   </div>
 
@@ -134,7 +134,7 @@
     $('gramasBox').style.display = g ? 'none' : 'flex';
     gPorMedida = g || (+$('gramas').value || 100);
     var nome = g === 80 ? 'copos' : (g === 120 ? 'canecas' : 'medidores');
-    $('qtdTxt').textContent = nome + ' por dia, somando todas as refeições e todos os cachorros';
+    $('qtdTxt').textContent = nome + ' por dia, somando todas as refeições e todos os bichos';
   });
   $('gramas').addEventListener('input', function(){
     if ($('gramasBox').style.display === 'flex'){ gPorMedida = +this.value || 100; calcula(); }
@@ -164,7 +164,7 @@
     var linkZap = zap(msgZap);
     $('btnZap').href = linkZap;
 
-    var titulo = 'Pedir ração do cachorro';
+    var titulo = 'Pedir ração';
     var detalhes = 'A ração acaba por volta de ' + br(fim) + '. Peça na ' + NOME_LOJA + ' pelo WhatsApp: ' + zap('Oi, quero pedir ração (saco de ' + kg + ' kg).');
     var d = compacta(lembrete);
 
