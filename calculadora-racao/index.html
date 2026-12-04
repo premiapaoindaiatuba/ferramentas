@@ -75,7 +75,7 @@
         <b id="qtd">2</b>
         <button type="button" id="mais" aria-label="Mais">+</button>
       </div>
-      <div class="sub" id="qtdTxt">copos por dia, somando todas as refeições</div>
+      <div class="sub" id="qtdTxt">copos por dia, somando todas as refeições e todos os cachorros</div>
     </div>
   </div>
 
@@ -134,7 +134,7 @@
     $('gramasBox').style.display = g ? 'none' : 'flex';
     gPorMedida = g || (+$('gramas').value || 100);
     var nome = g === 80 ? 'copos' : (g === 120 ? 'canecas' : 'medidores');
-    $('qtdTxt').textContent = nome + ' por dia, somando todas as refeições';
+    $('qtdTxt').textContent = nome + ' por dia, somando todas as refeições e todos os cachorros';
   });
   $('gramas').addEventListener('input', function(){
     if ($('gramasBox').style.display === 'flex'){ gPorMedida = +this.value || 100; calcula(); }
