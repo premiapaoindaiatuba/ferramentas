@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quando acaba a ração do seu cachorro? | Casa do Lavrador Pet</title>
+<meta name="description" content="Descubra em 30 segundos quando acaba o saco de ração e coloque um lembrete na sua agenda.">
+<style>
+  :root{--verde:#2f5d3a;--verde2:#3f7a4c;--terra:#c9772f;--fundo:#f6f2ea;--texto:#23211c;--cinza:#6b665c;--borda:#ddd5c6}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.45}
+  header{background:var(--verde);color:#fff;padding:20px 18px 24px}
+  .marca{font-weight:800;letter-spacing:.08em;font-size:13px;color:#f3c48f}
+  h1{margin:8px 0 6px;font-size:25px;line-height:1.2}
+  header p{margin:0;opacity:.9;font-size:15px}
+  main{max-width:560px;margin:0 auto;padding:16px}
+  .box{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .box h2{font-size:16px;margin:0 0 10px}
+  .ops{display:flex;gap:8px;flex-wrap:wrap}
+  .ops button{flex:1;min-width:0;padding:12px 6px;border:1.5px solid var(--borda);background:#fff;border-radius:10px;font-size:15px;color:var(--texto);line-height:1.2}
+  .ops button small{display:block;font-size:12px;color:var(--cinza);margin-top:2px}
+  .ops button.on{border-color:var(--verde);background:var(--verde);color:#fff;font-weight:700}
+  .ops button.on small{color:#dfe9e1}
+  .stepper{display:flex;align-items:center;justify-content:center;gap:18px}
+  .stepper button{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--borda);background:#fff;font-size:26px;color:var(--verde);font-weight:700}
+  .stepper b{font-size:34px;min-width:90px;text-align:center}
+  .sub{text-align:center;color:var(--cinza);font-size:13px;margin-top:4px}
+  .gramas{display:none;margin-top:10px;font-size:14px;align-items:center;justify-content:space-between;gap:10px}
+  .gramas input{width:100px;padding:8px;border:1px solid var(--borda);border-radius:8px;font-size:16px;text-align:right}
+  input[type=date]{width:100%;padding:12px;border:1.5px solid var(--borda);border-radius:10px;font-size:16px;background:#fff;color:var(--texto)}
+  .res{background:var(--verde);color:#fff;border-radius:16px;padding:20px;text-align:center}
+  .res .lbl{opacity:.9;font-size:14px}
+  .res .data{font-size:34px;font-weight:800;color:#f3c48f;line-height:1.15;margin:6px 0}
+  .res .dur{font-size:15px;opacity:.95}
+  .res .alerta{display:none;margin-top:10px;background:rgba(255,255,255,.12);border-radius:10px;padding:10px;font-size:14px}
+  .btn{display:block;width:100%;text-align:center;padding:15px;border-radius:12px;font-size:16px;font-weight:700;text-decoration:none;margin-top:10px;border:0;cursor:pointer}
+  .btn.agenda{background:var(--terra);color:#fff}
+  .btn.zap{background:#fff;color:var(--verde);border:2px solid var(--verde)}
+  .outra{display:block;text-align:center;font-size:13px;color:var(--cinza);margin-top:8px}
+  .aviso{font-size:12.5px;color:var(--cinza);margin-top:14px}
+  footer{text-align:center;font-size:12px;color:var(--cinza);padding:16px 16px 28px}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">CASA DO LAVRADOR PET</div>
+  <h1>Quando acaba a ração do seu cachorro?</h1>
+  <p>Responda 3 perguntas e coloque um lembrete na sua agenda.</p>
+</header>
+<main>
+  <div class="box">
+    <h2>1. Qual o tamanho do saco?</h2>
+    <div class="ops" id="saco">
+      <button type="button" data-kg="1">1 kg</button>
+      <button type="button" data-kg="3">3 kg</button>
+      <button type="button" data-kg="10">10 kg</button>
+      <button type="button" data-kg="15" class="on">15 kg</button>
+      <button type="button" data-kg="20">20 kg</button>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>2. Quanto ele come por dia?</h2>
+    <div class="ops" id="medida">
+      <button type="button" data-g="80" class="on">Copo americano<small>cerca de 80 g</small></button>
+      <button type="button" data-g="120">Caneca<small>cerca de 120 g</small></button>
+      <button type="button" data-g="0">Medidor<small>informo os gramas</small></button>
+    </div>
+    <label class="gramas" id="gramasBox">Quantos gramas cabem no medidor?
+      <input type="number" id="gramas" inputmode="numeric" min="10" max="1000" value="100">
+    </label>
+    <div style="margin-top:14px">
+      <div class="stepper">
+        <button type="button" id="menos" aria-label="Menos">−</button>
+        <b id="qtd">2</b>
+        <button type="button" id="mais" aria-label="Mais">+</button>
+      </div>
+      <div class="sub" id="qtdTxt">copos por dia, somando todas as refeições</div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>3. Quando você abriu o saco?</h2>
+    <input type="date" id="abertura">
+  </div>
+
+  <div class="res" aria-live="polite">
+    <div class="lbl">Seu saco acaba por volta de</div>
+    <div class="data" id="fim">...</div>
+    <div class="dur" id="dur"></div>
+    <div class="alerta" id="alerta">Está quase no fim. Melhor pedir agora.</div>
+  </div>
+
+  <a class="btn agenda" id="btnAgenda" href="#">Colocar lembrete na minha agenda</a>
+  <a class="outra" id="btnIcs" href="#" download="lembrete-racao.ics">Usa outra agenda? Baixe o lembrete</a>
+  <a class="btn zap" id="btnZap" href="#" target="_blank" rel="noopener">Pedir ração agora pelo WhatsApp</a>
+
+  <p class="aviso">O lembrete fica pra 3 dias antes de acabar, às 9h. Os valores são aproximados: o peso da ração no copo ou na caneca muda com o tamanho do grão. Siga sempre a quantidade indicada na embalagem ou pelo veterinário.</p>
+</main>
+<footer>Demonstração PremiaPão Indaiatuba</footer>
+
+<script>
+(function(){
+  // Trocar pelo WhatsApp da loja (só números, com 55 e DDD)
+  var WHATSAPP_LOJA = '5519989150880';
+  // Link curto do WhatsApp Business (Instagram da loja). Não aceita mensagem pronta.
+  // Quando tiver o número, preencher WHATSAPP_LOJA e o link curto deixa de ser usado.
+  var LINK_CURTO = 'https://wa.me/message/L4V5XAPECIROO1';
+  function zap(texto){ return WHATSAPP_LOJA ? 'https://wa.me/' + WHATSAPP_LOJA + '?text=' + encodeURIComponent(texto) : LINK_CURTO; }
+  var NOME_LOJA = 'Casa do Lavrador Pet';
+  var DIAS_ANTES = 3;
+
+  var kg = 15, gPorMedida = 80, qtd = 2;
+  var $ = function(id){ return document.getElementById(id); };
+  var hoje = new Date(); hoje.setHours(0,0,0,0);
+
+  function iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function compacta(d){ return iso(d).replace(/-/g,''); }
+  var semana = ['dom','seg','ter','qua','qui','sex','sáb'];
+  function br(d){ return semana[d.getDay()]+', '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0'); }
+
+  $('abertura').value = iso(hoje);
+  $('abertura').max = iso(hoje);
+
+  function grupo(id, fn){
+    var bs = $(id).querySelectorAll('button');
+    bs.forEach(function(b){ b.addEventListener('click', function(){
+      bs.forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on'); fn(b); calcula();
+    }); });
+  }
+  grupo('saco', function(b){ kg = +b.dataset.kg; });
+  grupo('medida', function(b){
+    var g = +b.dataset.g;
+    $('gramasBox').style.display = g ? 'none' : 'flex';
+    gPorMedida = g || (+$('gramas').value || 100);
+    var nome = g === 80 ? 'copos' : (g === 120 ? 'canecas' : 'medidores');
+    $('qtdTxt').textContent = nome + ' por dia, somando todas as refeições';
+  });
+  $('gramas').addEventListener('input', function(){
+    if ($('gramasBox').style.display === 'flex'){ gPorMedida = +this.value || 100; calcula(); }
+  });
+  function fmt(n){ return (n % 1 ? n.toFixed(1).replace('.', ',') : String(n)); }
+  $('menos').addEventListener('click', function(){ qtd = Math.max(0.5, qtd - 0.5); $('qtd').textContent = fmt(qtd); calcula(); });
+  $('mais').addEventListener('click', function(){ qtd = Math.min(20, qtd + 0.5); $('qtd').textContent = fmt(qtd); calcula(); });
+  $('abertura').addEventListener('change', calcula);
+
+  var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  function calcula(){
+    var porDia = gPorMedida * qtd;
+    var dias = Math.floor((kg * 1000) / porDia);
+    var abre = $('abertura').value ? new Date($('abertura').value + 'T00:00:00') : new Date(hoje);
+    var fim = new Date(abre); fim.setDate(fim.getDate() + dias);
+    var lembrete = new Date(fim); lembrete.setDate(lembrete.getDate() - DIAS_ANTES);
+    var quaseNoFim = lembrete <= hoje;
+    if (quaseNoFim){ lembrete = new Date(hoje); lembrete.setDate(lembrete.getDate() + 1); }
+
+    $('fim').textContent = br(fim);
+    $('dur').textContent = 'O saco de ' + kg + ' kg rende cerca de ' + dias + ' dias (' + Math.round(porDia) + ' g por dia).';
+    $('alerta').style.display = fim <= hoje ? 'block' : (quaseNoFim ? 'block' : 'none');
+    $('alerta').textContent = fim <= hoje ? 'Pela conta, o saco já acabou. Que tal pedir agora?' : 'Está quase no fim. Melhor pedir agora.';
+
+    var msgZap = 'Oi, vi no saquinho da padaria. Quero pedir ração (saco de ' + kg + ' kg).';
+    var linkZap = zap(msgZap);
+    $('btnZap').href = linkZap;
+
+    var titulo = 'Pedir ração do cachorro';
+    var detalhes = 'A ração acaba por volta de ' + br(fim) + '. Peça na ' + NOME_LOJA + ' pelo WhatsApp: ' + zap('Oi, quero pedir ração (saco de ' + kg + ' kg).');
+    var d = compacta(lembrete);
+
+    var google = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+      + '&text=' + encodeURIComponent(titulo)
+      + '&dates=' + d + 'T090000/' + d + 'T091500'
+      + '&ctz=America/Sao_Paulo'
+      + '&details=' + encodeURIComponent(detalhes);
+
+    var esc = function(s){ return s.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n'); };
+    var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PremiaPao//Racao//PT','CALSCALE:GREGORIAN','BEGIN:VEVENT',
+      'UID:racao-' + d + '-' + Date.now() + '@premiapao',
+      'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z',
+      'DTSTART:' + d + 'T090000','DTEND:' + d + 'T091500',
+      'SUMMARY:' + esc(titulo),'DESCRIPTION:' + esc(detalhes),
+      'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:' + esc(titulo),'END:VALARM',
+      'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    var icsUrl = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+
+    $('btnIcs').href = icsUrl;
+    if (ios){
+      $('btnAgenda').href = icsUrl;
+      $('btnAgenda').removeAttribute('target');
+      $('btnIcs').style.display = 'none';
+    } else {
+      $('btnAgenda').href = google;
+      $('btnAgenda').target = '_blank';
+      $('btnAgenda').rel = 'noopener';
+    }
+  }
+  calcula();
+})();
+</script>
+</body>
+</html>
