@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monte sua Lavô! em Indaiatuba</title>
+<meta name="description" content="Escolha o formato, a região e o prazo e veja como seria a sua Lavô! em Indaiatuba. Dados do Censo 2022.">
+<meta name="theme-color" content="#241029">
+<style>
+@font-face{font-family:Blinker;font-weight:400;font-display:swap;src:url(fonts/blinker-400.woff2) format('woff2')}
+@font-face{font-family:Blinker;font-weight:600;font-display:swap;src:url(fonts/blinker-600.woff2) format('woff2')}
+@font-face{font-family:Blinker;font-weight:700;font-display:swap;src:url(fonts/blinker-700.woff2) format('woff2')}
+@font-face{font-family:Blinker;font-weight:800;font-display:swap;src:url(fonts/blinker-800.woff2) format('woff2')}
+[hidden]{display:none!important}
+:root{--esc:#241029;--roxo:#532458;--lilas:#BE94FF;--lilas2:#EFE4FF;--fundo:#F7F3FB;--texto:#241029;--cinza:#6B5A72}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Blinker,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--fundo);color:var(--texto);line-height:1.35;font-size:18px}
+header{background:var(--esc);color:#fff;padding:20px 20px 26px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;border:28px solid rgba(190,148,255,.18)}
+.marca{font-weight:800;font-size:30px;letter-spacing:.01em;color:#fff;line-height:1}
+.marca span{color:var(--lilas)}
+h1{margin:10px 0 6px;font-size:30px;line-height:1.05;font-weight:800}
+header p{margin:0;opacity:.85;font-size:17px;max-width:30ch}
+.prog{display:flex;gap:6px;margin-top:18px}
+.prog i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.18)}
+.prog i.on{background:var(--lilas)}
+main{max-width:560px;margin:0 auto;padding:18px 16px 8px}
+.passo{display:none}
+.passo.on{display:block;animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(8px)}}
+.num{font-size:15px;font-weight:700;color:var(--roxo);letter-spacing:.08em;text-transform:uppercase}
+h2{font-size:27px;line-height:1.1;margin:4px 0 14px;font-weight:800}
+.ops{display:grid;gap:10px}
+.op{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:14px 16px;border:2px solid #E3D6EE;background:#fff;border-radius:16px;font:inherit;color:inherit;cursor:pointer}
+.op b{display:block;font-size:21px;font-weight:800}
+.op small{display:block;font-size:16px;color:var(--cinza);margin-top:2px}
+.op .ic{flex:none;width:52px;height:52px;border-radius:14px;background:var(--lilas2);display:flex;align-items:center;justify-content:center}
+.op.on{border-color:var(--roxo);background:#FBF7FF;box-shadow:0 0 0 3px rgba(190,148,255,.35)}
+.op.on .ic{background:var(--roxo)}
+.op.on .ic svg *{stroke:#fff}
+.sub2{margin:-6px 0 12px;color:var(--cinza);font-size:17px}
+.reg{cursor:pointer;transition:fill .15s}
+.rot{font:700 58px Blinker,sans-serif;fill:#241029;pointer-events:none;text-anchor:middle}
+.rot.on{fill:#fff}
+.cont{background:var(--esc);color:#fff;border-radius:16px;padding:16px;margin-top:12px}
+.cdom b{display:block;font-size:44px;font-weight:800;color:var(--lilas);line-height:1}
+.cdom span{font-size:16px;opacity:.9}
+.cdet{display:flex;gap:10px;margin-top:12px}
+.cdet div{flex:1;background:rgba(255,255,255,.08);border-radius:12px;padding:10px 12px}
+.cdet b{display:block;font-size:26px;font-weight:800;line-height:1}
+.cdet span{font-size:15px;opacity:.85}
+.escolhidas{margin-top:12px;font-size:16px;color:#E6DAF0}
+.mapa{position:relative;background:#fff;border-radius:16px;overflow:hidden;border:2px solid #E3D6EE}
+.mapa svg{display:block;width:100%;height:auto;aspect-ratio:1818/1803;background:#FBF9FD}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:38px;height:38px;border-radius:10px;border:1px solid #E3D6EE;background:#fff;font:700 22px Blinker,sans-serif;color:var(--esc);cursor:pointer}
+.dica{position:absolute;left:10px;bottom:10px;background:rgba(36,16,41,.85);color:#fff;font-size:14px;padding:6px 10px;border-radius:8px;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:1.5px solid #E3D6EE;background:#fff;border-radius:999px;padding:7px 13px;font:600 16px Blinker,sans-serif;color:var(--esc);cursor:pointer}
+.chip.on{background:var(--roxo);border-color:var(--roxo);color:#fff}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.nums div{background:var(--esc);color:#fff;border-radius:14px;padding:12px 14px}
+.nums b{display:block;font-size:32px;font-weight:800;color:var(--lilas);line-height:1}
+.nums span{font-size:15px;opacity:.9}
+.regiao{font-size:19px;font-weight:700;margin:12px 0 8px}
+.regiao em{font-style:normal;color:var(--roxo)}
+.fonte{font-size:13.5px;color:var(--cinza);margin:8px 2px 0}
+.nav{display:flex;gap:10px;margin:18px 0 6px}
+.btn{flex:1;display:block;text-align:center;padding:15px;border-radius:14px;font:800 19px Blinker,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.pri{background:var(--roxo);color:#fff}
+.btn.pri:disabled{background:#CDBFD6;cursor:default}
+.btn.sec{background:transparent;color:var(--roxo);border:2px solid #E3D6EE;flex:.45}
+.btn.lavo{background:var(--lilas);color:var(--esc);font-size:22px;padding:17px}
+.resumo{background:var(--esc);color:#fff;border-radius:20px;padding:22px 20px;position:relative;overflow:hidden}
+.resumo:after{content:"";position:absolute;right:-50px;bottom:-50px;width:160px;height:160px;border-radius:50%;border:24px solid rgba(190,148,255,.16)}
+.resumo .t{font-size:16px;color:var(--lilas);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.resumo h3{font-size:28px;margin:6px 0 14px;line-height:1.1;font-weight:800}
+.lin{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid rgba(255,255,255,.14);font-size:18px}
+.lin span{opacity:.8;white-space:nowrap}
+.lin b{text-align:right;font-weight:700}
+.fato{background:#fff;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:16.5px;color:var(--cinza);border-left:6px solid var(--lilas)}
+.fato b{color:var(--esc)}
+.priv{font-size:13.5px;color:var(--cinza);margin:12px 2px 0}
+.refazer{display:block;margin:6px auto 0;background:none;border:0;color:var(--roxo);font:600 16px Blinker,sans-serif;text-decoration:underline;cursor:pointer}
+footer{text-align:center;font-size:13px;color:var(--cinza);padding:18px 16px 30px}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">Lavô<span>!</span></div>
+  <h1>Monte sua Lavô!<br>em Indaiatuba</h1>
+  <p>4 perguntas rápidas. No fim, veja o resumo do seu plano.</p>
+  <div class="prog" id="prog"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+</header>
+
+<main>
+  <!-- 1. Formato -->
+  <section class="passo on" data-p="0">
+    <div class="num">Passo 1 de 4</div>
+    <h2>Qual formato combina com você?</h2>
+    <div class="ops" data-k="formato">
+      <button class="op" data-v="Loja"><span class="ic"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#532458" stroke-width="2.2" stroke-linejoin="round"><path d="M4 12h22v14H4z"/><path d="M3 12l3-7h18l3 7"/><path d="M12 26v-7h6v7"/></svg></span><span><b>Loja</b><small>Ponto de rua com a fachada Lavô!</small></span></button>
+      <button class="op" data-v="Modular"><span class="ic"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#532458" stroke-width="2.2" stroke-linejoin="round"><path d="M3 10h24v15H3z"/><path d="M9 10v15M15 10v15M21 10v15"/><path d="M6 6h18"/></svg></span><span><b>Modular</b><small>Estrutura compacta e de montagem rápida</small></span></button>
+      <button class="op" data-v="Condomínio"><span class="ic"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#532458" stroke-width="2.2" stroke-linejoin="round"><path d="M6 27V4h12v23"/><path d="M18 12h7v15"/><path d="M10 8h4M10 13h4M10 18h4M21 16h1M21 21h1"/><path d="M3 27h24"/></svg></span><span><b>Condomínio</b><small>Lavanderia dentro de um prédio residencial</small></span></button>
+    </div>
+  </section>
+
+  <!-- 2. Regiões -->
+  <section class="passo" data-p="1">
+    <div class="num">Passo 2 de 4</div>
+    <h2>Em que regiões da cidade?</h2>
+    <p class="sub2">Toque no mapa. Pode marcar mais de uma.</p>
+    <div class="mapa">
+      <svg id="mapa" viewBox="-760 -803 1818 1803" aria-label="Mapa de Indaiatuba dividido em 8 regiões">
+        <path id="bg" fill="#ECE6F0" pointer-events="none"/>
+        <g id="regs"></g>
+        <g id="rots"></g>
+      </svg>
+    </div>
+    <div class="cont" id="cont">
+      <div class="cdom"><b id="ndom">0</b><span>domicílios nas regiões marcadas</span></div>
+      <div class="cdet"><div><b id="ncasa">0</b><span>casas</span></div><div><b id="napt">0</b><span>apartamentos</span></div></div>
+      <div class="escolhidas" id="escolhidas">Nenhuma região marcada</div>
+    </div>
+    <p class="fonte">Fonte: IBGE, Censo 2022 (domicílios particulares ocupados). Regiões aproximadas, desenhadas a partir dos setores do Censo.</p>
+  </section>
+
+  <!-- 3. Lojas -->
+  <section class="passo" data-p="2">
+    <div class="num">Passo 3 de 4</div>
+    <h2>Quanto pretende investir?</h2>
+    <div class="ops" data-k="lojas">
+      <button class="op" data-v="1 loja"><span class="ic"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#532458" stroke-width="2.2"><circle cx="15" cy="16" r="8"/><circle cx="15" cy="16" r="3.5"/><path d="M8 5h14"/></svg></span><span><b>1 loja</b><small>Começar com uma unidade</small></span></button>
+      <button class="op" data-v="Mais de 1 loja"><span class="ic"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#532458" stroke-width="2.2"><circle cx="9" cy="17" r="6"/><circle cx="21" cy="17" r="6"/><circle cx="9" cy="17" r="2.4"/><circle cx="21" cy="17" r="2.4"/></svg></span><span><b>Mais de 1 loja</b><small>Montar uma operação com várias unidades</small></span></button>
+    </div>
+    <div class="fato"><b>47% dos franqueados Lavô!</b> têm mais de uma loja.</div>
+  </section>
+
+  <!-- 4. Prazo -->
+  <section class="passo" data-p="3">
+    <div class="num">Passo 4 de 4</div>
+    <h2>Quando quer começar?</h2>
+    <div class="ops" data-k="prazo">
+      <button class="op" data-v="Agora"><span class="ic"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#532458" stroke-width="2.2" stroke-linejoin="round"><path d="M16 3L6 17h8l-2 10 10-14h-8z"/></svg></span><span><b>Agora</b><small>Quero dar o próximo passo já</small></span></button>
+      <button class="op" data-v="Em 3 meses"><span class="ic"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#532458" stroke-width="2.2"><rect x="4" y="6" width="22" height="20" rx="3"/><path d="M4 12h22M10 3v6M20 3v6"/></svg></span><span><b>Em 3 meses</b><small>Estou me organizando</small></span></button>
+      <button class="op" data-v="Em 6 meses"><span class="ic"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#532458" stroke-width="2.2"><circle cx="15" cy="15" r="11"/><path d="M15 8v7l5 3"/></svg></span><span><b>Em 6 meses</b><small>Estou pesquisando com calma</small></span></button>
+    </div>
+  </section>
+
+  <!-- 5. Resumo -->
+  <section class="passo" data-p="4">
+    <div class="resumo">
+      <div class="t">Seu plano</div>
+      <h3>Sua Lavô! em Indaiatuba</h3>
+      <div class="lin"><span>Formato</span><b id="rFormato"></b></div>
+      <div class="lin"><span>Regiões</span><b id="rRegiao"></b></div>
+      <div class="lin"><span>Domicílios</span><b id="rNums"></b></div>
+      <div class="lin"><span>Investimento</span><b id="rLojas"></b></div>
+      <div class="lin"><span>Começar</span><b id="rPrazo"></b></div>
+    </div>
+    <div class="fato">Ainda não existe Lavô! em Indaiatuba. <b>A primeira loja da cidade pode ser a sua.</b></div>
+    <div class="nav"><a class="btn lavo" id="falar" href="https://lavobrasil.com.br/franquia/" target="_blank" rel="noopener">Quero conversar com a Lavô!</a></div>
+    <button class="refazer" type="button" id="refazer">Refazer as escolhas</button>
+  </section>
+
+  <div class="nav" id="navbar">
+    <button class="btn sec" type="button" id="voltar" hidden>Voltar</button>
+    <button class="btn pri" type="button" id="seguir" disabled>Continuar</button>
+  </div>
+  <p class="priv">Nada é gravado nesta página. Suas escolhas só vão para a Lavô! se você tocar em Quero conversar.</p>
+</main>
+<footer>Lavô! · A maior rede de lavanderias self service do Brasil<br>Ferramenta PremiaPão Indaiatuba</footer>
+
+<script>
+/* WhatsApp de expansão da Lavô!: só números, com 55 e DDD. Vazio = botão abre a página de franquia. */
+const WHATS="";
+const D={"R":[{"k":"centro","n":"Centro","p":"M-102,35L-90,23L-69,19L-57,39L-69,52L-50,60L-43,47L-31,55L-29,50L-23,47L-20,49L-21,60L-10,59L-10,65L3,54L8,59L22,53L30,79L67,71L77,95L120,80L142,67L160,90L204,52L195,35L169,26L177,10L169,6L172,0L149,-12L152,-20L142,-26L159,-56L107,-84L131,-91L85,-115L79,-104L72,-107L83,-131L56,-145L50,-134L40,-138L27,-114L47,-104L41,-92L-1,-114L-12,-94L-38,-107L-42,-99L-52,-103L-57,-94L-84,-108L-84,-80L-96,-53L-98,-27L-108,0L-101,25Z","lx":24,"ly":-23,"dom":11384,"casa":5480,"apto":4161},{"k":"cidadenova","n":"Cidade Nova e Vila Lopes","p":"M-236,-338L-208,-324L-190,-325L-187,-312L-184,-311L-183,-305L-178,-305L-173,-272L-176,-267L-187,-265L-190,-255L-203,-244L-128,-247L-110,-214L-106,-180L-91,-165L-91,-156L-85,-153L-84,-108L-56,-94L-51,-102L-42,-98L-37,-107L-11,-93L-0,-113L41,-92L47,-104L28,-115L39,-137L50,-133L57,-145L74,-136L81,-148L89,-144L99,-161L77,-174L136,-251L145,-285L184,-298L173,-324L161,-325L158,-322L152,-329L155,-332L136,-349L121,-334L112,-331L114,-362L100,-354L91,-354L87,-373L71,-368L60,-396L54,-389L48,-389L59,-356L40,-349L38,-338L49,-332L51,-325L69,-330L76,-303L61,-306L53,-288L42,-281L26,-302L36,-315L18,-327L-7,-332L-4,-344L-21,-354L17,-401L38,-412L39,-417L35,-423L29,-418L23,-419L24,-428L-0,-450L-1,-457L10,-450L28,-429L43,-440L39,-447L55,-459L50,-430L82,-425L101,-460L59,-482L54,-479L50,-488L37,-483L23,-506L-9,-537L-23,-527L-26,-481L-21,-471L-8,-469L-4,-463L-12,-461L-7,-451L-11,-432L-0,-414L0,-403L-14,-411L-21,-432L-28,-428L-27,-418L-38,-423L-36,-437L-44,-436L-53,-442L-58,-438L-58,-413L-90,-422L-90,-418L-79,-412L-88,-405L-118,-410L-144,-421L-172,-452L-176,-450ZM-4,-460L-1,-458L-4,-458ZM-218,-509L-193,-502L-179,-503L-176,-507L-164,-505L-155,-512L-142,-513L-143,-530L-198,-541ZM-400,-774L-389,-752L-257,-732L-248,-736L-252,-767L-273,-783L-374,-779L-384,-782L-398,-779Z","lx":-16,"ly":-278,"dom":12335,"casa":8710,"apto":1862},{"k":"america","n":"Jd. América e Aqui Se Vive","p":"M71,-107L79,-103L86,-114L128,-93L104,-85L158,-56L141,-26L152,-20L148,-12L171,0L168,6L176,11L169,26L195,35L204,52L363,-87L422,-65L456,-58L470,-60L586,-152L574,-167L573,-182L541,-225L624,-290L620,-292L613,-289L577,-311L640,-379L613,-406L576,-420L544,-392L515,-417L490,-407L480,-415L456,-396L434,-421L422,-437L419,-450L490,-521L508,-545L433,-566L430,-574L428,-628L415,-650L401,-643L349,-666L332,-649L329,-643L333,-636L308,-646L301,-631L272,-645L259,-601L260,-586L350,-602L352,-588L262,-571L259,-565L272,-548L273,-540L306,-549L309,-547L313,-492L309,-472L312,-466L341,-437L367,-462L393,-429L389,-424L422,-385L408,-368L368,-298L392,-272L441,-249L422,-243L421,-235L403,-236L388,-231L362,-211L346,-180L292,-158L286,-166L292,-170L298,-198L286,-214L267,-202L247,-225L253,-231L249,-237L237,-241L244,-264L257,-256L265,-243L270,-243L310,-274L344,-287L360,-285L348,-317L357,-399L244,-320L145,-285L136,-251L76,-173L98,-161L90,-145L81,-148L74,-136L82,-131ZM444,-250L452,-276L462,-281L464,-287L470,-287L502,-330L576,-310L487,-216L468,-240Z","lx":454,"ly":-173,"dom":13509,"casa":8814,"apto":2809},{"k":"itaici","n":"Itaici","p":"M982,893L992,906L996,922L1009,935L1027,936L1038,928L1008,873ZM707,-352L834,-331L838,-376L808,-367L747,-371L743,-367L725,-373L711,-364ZM541,-225L572,-182L574,-167L586,-152L683,-226L707,-252L672,-257L622,-284L624,-290ZM548,507L570,527L599,495L602,498L614,496L609,449L594,450L576,460L561,479ZM89,149L102,156L156,168L178,167L145,206L165,203L169,210L165,218L155,218L152,234L177,234L175,241L202,287L215,297L315,334L255,326L244,329L220,347L242,376L230,429L230,551L234,617L246,607L263,628L281,642L292,634L297,635L295,655L298,660L320,657L340,670L355,658L398,700L399,705L410,706L381,657L361,637L332,624L375,408L380,367L396,371L397,367L469,349L469,336L388,353L372,362L355,351L374,337L379,327L390,323L426,292L459,313L473,333L471,360L486,401L521,428L568,402L582,416L612,383L575,315L524,271L540,262L532,257L519,239L512,238L502,241L498,234L557,193L552,175L552,162L541,141L543,126L554,108L547,80L519,59L497,28L487,25L476,36L459,36L446,65L437,60L433,63L440,80L451,87L465,86L468,89L466,101L456,108L456,117L443,121L441,132L432,124L422,132L412,122L400,128L384,117L386,110L395,104L419,109L429,106L436,99L442,101L445,92L438,92L428,68L431,51L440,34L442,8L436,4L433,-5L426,-4L424,-12L456,-58L422,-65L364,-87ZM484,-71L491,-64L513,-82L506,-89ZM510,-92L519,-77L540,-74L564,-92L583,-129L582,-149ZM460,919L464,951L480,953L513,980L556,937L545,927L530,922L479,915Z","lx":327,"ly":309,"dom":6350,"casa":4549,"apto":273},{"k":"california","n":"Jd. Califórnia","p":"M-170,216L-132,225L-138,249L-122,254L-125,267L-96,276L-107,319L-51,273L-35,347L-82,388L-36,457L-27,480L-4,475L9,466L5,456L20,456L39,441L45,398L54,390L50,383L53,373L46,368L67,361L77,341L83,338L82,334L72,329L71,320L93,304L87,288L126,272L141,273L147,281L156,260L164,254L152,245L157,240L151,231L155,218L165,219L169,210L167,203L148,204L179,168L156,168L102,156L90,149L160,90L142,67L120,80L78,94L67,71L30,78L23,52L9,59L4,53L-8,62L-9,59L-20,59L-20,48L-29,49L-32,54L-43,46L-51,59L-68,52L-56,39L-69,19L-87,21L-102,35L-109,49L-124,102Z","lx":9,"ly":249,"dom":14276,"casa":11343,"apto":1850},{"k":"esplanada","n":"Esplanada e Vila Sfeir","p":"M-363,-7L-359,-9L-332,-3L-338,24L-324,24L-309,18L-297,46L-290,37L-292,28L-279,19L-257,36L-250,48L-252,53L-232,66L-230,44L-239,20L-114,66L-100,28L-108,1L-100,-19L-97,-43L-119,-53L-106,-76L-101,-97L-116,-157L-138,-181L-160,-186L-169,-180L-172,-171L-171,-188L-188,-192L-190,-141L-214,-140L-214,-129L-206,-128L-206,-116L-226,-115L-234,-95L-245,-45L-233,-28L-233,-16L-314,-46L-309,-70L-347,-80L-350,-64L-337,-55L-336,-51L-339,-43L-360,-23ZM-385,-272L-383,-267L-363,-267L-327,-283L-328,-246L-301,-281L-283,-285L-262,-272L-253,-291L-249,-284L-244,-285L-242,-282L-244,-275L-232,-270L-215,-245L-203,-244L-190,-255L-186,-265L-174,-267L-178,-306L-183,-306L-184,-312L-187,-313L-189,-326L-208,-324L-236,-338L-176,-450L-171,-452L-210,-502L-219,-507L-226,-489L-239,-492L-249,-484L-263,-485L-267,-473L-261,-472L-242,-478L-238,-472L-241,-468L-248,-469L-255,-464L-269,-446L-295,-462L-304,-453L-316,-453L-320,-445L-313,-442L-319,-360L-305,-351L-300,-343L-307,-337L-332,-341L-345,-338L-357,-322L-346,-313L-334,-310L-332,-300L-368,-285ZM-223,-192L-200,-189L-198,-198L-189,-195L-188,-200L-195,-205L-191,-225L-184,-226L-207,-233ZM-297,-190L-237,-192L-232,-223L-254,-259L-296,-250ZM-389,-752L-381,-746L-380,-740L-343,-733L-346,-725L-378,-731L-373,-718L-367,-715L-322,-728L-310,-726L-304,-711L-257,-732ZM-446,-591L-443,-511L-424,-492L-426,-468L-384,-466L-388,-504L-342,-589L-370,-598ZM-430,-37L-412,11L-382,-24L-373,-28ZM-428,-173L-422,-153L-427,-126L-421,-121L-402,-128L-397,-178L-424,-183ZM-550,-628L-504,-602L-496,-611L-539,-645Z","lx":-177,"ly":-63,"dom":6368,"casa":5614,"apto":0},{"k":"moriyama","n":"Moriyama e São Conrado","p":"M-465,280L-446,292L-401,276L-393,283L-377,288L-374,270L-390,262L-375,222L-364,226L-338,250L-334,259L-333,284L-332,284L-313,250L-290,256L-285,243L-250,253L-248,247L-266,242L-262,229L-229,238L-221,213L-205,218L-205,224L-188,229L-151,129L-144,100L-148,95L-165,88L-192,89L-221,72L-225,62L-220,58L-213,59L-188,80L-150,82L-144,55L-242,19L-230,41L-233,65L-251,54L-250,48L-257,36L-282,18L-292,28L-290,37L-303,52L-337,38L-345,43L-346,52L-353,42L-366,40L-363,26L-338,24L-332,-3L-362,-10L-357,-28L-358,-42L-363,-44L-390,-44L-409,-33L-375,-27L-393,-13L-412,11L-423,-14L-446,-20L-448,-12L-457,-14L-464,8L-463,18L-447,34L-444,28L-438,29L-436,25L-419,31L-423,55L-406,74L-414,103L-428,116L-431,126L-440,244L-432,253L-460,270ZM-542,216L-542,226L-532,233L-542,255L-538,267L-529,264L-502,273L-474,273L-467,244L-467,221L-486,205L-471,191L-461,194L-460,190L-524,168ZM-713,70L-711,79L-692,90L-671,69L-673,75L-662,80L-662,85L-636,93L-628,109L-638,132L-629,137L-635,159L-612,157L-599,150L-554,159L-541,155L-528,160L-525,127L-517,110L-510,104L-494,99L-494,95L-524,98L-539,69L-588,12L-592,-2L-594,-29L-632,-35L-662,-8L-710,20L-692,31L-692,35L-676,40L-666,48L-670,58L-696,48L-700,57L-709,62Z","lx":-290,"ly":124,"dom":17019,"casa":13336,"apto":2355},{"k":"morada","n":"Morada do Sol e Jd. Paulista","p":"M-508,563L-464,573L-455,590L-429,613L-430,626L-425,635L-399,601L-370,619L-345,663L-334,655L-316,655L-311,649L-292,652L-287,642L-278,646L-283,633L-274,623L-260,633L-256,631L-257,618L-248,615L-244,609L-229,615L-232,605L-222,590L-227,583L-219,580L-222,574L-219,567L-208,570L-203,577L-191,547L-171,538L-156,540L-155,534L-184,482L-195,485L-208,459L-148,425L-127,393L-112,347L-82,388L-35,347L-50,273L-104,316L-95,275L-124,268L-121,254L-137,249L-131,225L-170,216L-182,319L-181,360L-185,372L-192,370L-189,363L-197,315L-187,226L-189,229L-204,225L-204,218L-222,213L-229,238L-263,229L-267,242L-249,247L-250,253L-287,243L-291,256L-313,249L-332,281L-338,250L-364,226L-376,221L-391,263L-375,269L-375,283L-381,287L-401,276L-446,292L-434,303L-432,315L-427,315L-417,323L-409,339L-400,334L-388,347L-353,417L-329,438L-337,446L-356,454L-385,462L-384,476L-436,491L-448,504L-479,482L-506,488L-497,524Z","lx":-249,"ly":438,"dom":18937,"casa":16981,"apto":824}],"bg":"M982,893L1009,935L1027,936L1038,928L1008,873ZM707,-352L834,-331L838,-376L808,-367L725,-373L711,-364ZM-740,-63L-684,-8L-685,5L-710,20L-666,48L-670,58L-696,48L-713,70L-711,79L-640,110L-657,134L-667,123L-702,175L-630,231L-637,243L-628,270L-633,291L-560,351L-478,349L-437,360L-432,316L-427,315L-409,339L-400,334L-388,347L-353,417L-329,437L-355,454L-385,462L-384,476L-436,491L-448,504L-479,482L-506,488L-497,524L-508,563L-464,573L-455,590L-429,613L-425,635L-399,601L-370,619L-345,663L-311,649L-292,652L-288,642L-278,646L-283,633L-274,623L-260,633L-257,618L-244,609L-229,615L-232,605L-222,590L-227,583L-219,580L-219,567L-200,574L-191,547L-171,538L-158,542L-150,520L-137,518L-135,508L-126,507L-113,522L-80,504L-61,513L-46,500L-51,492L-46,485L7,469L5,456L20,456L39,441L45,398L54,390L53,373L46,368L67,361L83,338L72,329L71,320L93,304L87,288L126,272L141,273L147,281L164,254L153,241L157,235L176,234L202,287L215,297L315,334L255,326L220,347L242,376L230,429L234,617L246,607L281,642L297,635L298,660L320,657L340,670L355,658L399,705L410,706L381,657L361,637L332,624L380,367L396,371L469,349L469,336L388,353L372,362L355,351L426,292L459,313L473,333L471,360L486,401L521,428L568,402L582,416L612,383L575,315L524,271L540,262L519,239L502,241L498,234L557,193L552,162L541,141L554,108L547,80L487,25L476,36L459,36L446,65L433,63L440,80L468,89L466,101L456,108L456,117L443,121L441,132L432,124L422,132L412,122L400,128L384,115L396,104L419,109L436,99L442,101L445,92L438,92L428,68L442,8L424,-12L457,-58L484,-71L491,-64L513,-81L509,-91L519,-77L532,-73L549,-79L564,-92L583,-129L583,-150L683,-226L707,-252L672,-257L622,-284L620,-292L614,-289L578,-308L640,-379L613,-406L576,-420L544,-392L515,-417L490,-407L480,-415L455,-397L422,-437L419,-450L508,-545L433,-566L428,-628L415,-650L401,-643L349,-666L332,-649L333,-636L308,-646L301,-631L272,-645L258,-593L260,-586L350,-602L352,-587L262,-571L259,-565L273,-540L309,-547L312,-466L341,-437L367,-462L393,-429L389,-424L422,-385L368,-298L392,-272L442,-250L394,-233L371,-219L339,-176L291,-158L286,-166L298,-198L287,-214L302,-216L323,-204L342,-221L328,-234L330,-238L321,-240L325,-245L360,-234L364,-268L348,-317L357,-399L244,-320L185,-298L173,-324L158,-322L155,-332L136,-349L112,-331L114,-362L91,-354L87,-373L71,-368L59,-396L48,-389L59,-356L40,-349L38,-338L51,-325L69,-330L77,-304L61,-306L53,-288L42,-281L26,-302L36,-314L18,-327L-7,-331L-4,-344L-22,-352L-3,-380L39,-417L35,-423L23,-419L24,-428L-1,-457L28,-429L43,-440L39,-447L55,-459L50,-430L82,-425L101,-460L59,-482L54,-479L50,-488L37,-483L23,-506L-9,-537L-23,-527L-26,-481L-21,-471L-4,-463L-12,-461L-0,-403L-14,-411L-21,-432L-28,-428L-27,-418L-38,-423L-36,-437L-53,-442L-58,-438L-58,-413L-90,-422L-79,-412L-89,-405L-140,-418L-206,-498L-219,-507L-226,-489L-239,-492L-249,-484L-263,-485L-267,-473L-242,-478L-238,-472L-255,-464L-269,-446L-295,-462L-304,-453L-316,-453L-319,-360L-300,-343L-307,-337L-345,-338L-357,-322L-334,-310L-332,-300L-381,-276L-383,-267L-355,-269L-327,-283L-328,-246L-301,-281L-283,-285L-262,-272L-252,-291L-215,-245L-128,-247L-110,-214L-106,-180L-91,-164L-110,-138L-117,-159L-138,-181L-160,-186L-172,-171L-171,-188L-188,-192L-190,-141L-214,-140L-214,-129L-206,-128L-206,-116L-226,-115L-231,-98L-341,-92L-350,-65L-337,-55L-338,-44L-356,-29L-364,-44L-390,-44L-409,-33L-430,-37L-424,-14L-446,-20L-448,-12L-457,-14L-464,13L-447,34L-436,25L-418,32L-423,55L-406,75L-414,104L-429,118L-480,105L-512,108L-494,95L-524,98L-539,69L-588,12L-594,-10L-593,-79L-601,-113L-684,-120L-704,-112L-707,-74L-725,-75ZM444,-250L452,-276L470,-287L502,-330L576,-310L487,-216L468,-240ZM-4,-460L-1,-458L-4,-458ZM-218,-509L-193,-502L-164,-505L-142,-513L-143,-530L-198,-541ZM548,507L570,527L599,495L614,496L609,449L576,460ZM460,919L464,951L480,953L513,980L556,937L530,922L479,915ZM-223,-192L-200,-189L-198,-198L-189,-195L-195,-205L-191,-225L-184,-226L-207,-233ZM-297,-190L-237,-192L-232,-223L-254,-259L-296,-250ZM-400,-774L-380,-740L-343,-733L-346,-725L-378,-731L-367,-715L-322,-728L-310,-726L-304,-711L-248,-736L-252,-767L-273,-783L-384,-782ZM-446,-591L-443,-511L-424,-492L-426,-468L-384,-466L-388,-504L-342,-589L-370,-598ZM-428,-173L-422,-153L-427,-126L-421,-121L-402,-128L-397,-178L-424,-183ZM-550,-628L-504,-602L-496,-611L-539,-645Z"};
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('pt-BR');
+const st={formato:null,lojas:null,prazo:null};
+const sel=new Set();
+let passo=0;
+
+document.querySelectorAll('.ops').forEach(g=>g.querySelectorAll('.op').forEach(b=>b.onclick=()=>{
+  g.querySelectorAll('.op').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  st[g.dataset.k]=b.dataset.v;atual();
+  setTimeout(()=>{if(passo!==1)ir(passo+1)},220);
+}));
+
+/* mapa */
+const NS='http://www.w3.org/2000/svg';
+$('bg').setAttribute('d',D.bg);
+const TONS=['#DCCBF3','#CDB5EE','#E6D9F7'],ON='#532458';const OFF=k=>TONS[D.R.findIndex(r=>r.k===k)%3];
+D.R.forEach(r=>{
+  const p=document.createElementNS(NS,'path');p.setAttribute('d',r.p);p.setAttribute('class','reg');p.setAttribute('fill',OFF(r.k));
+  p.setAttribute('stroke','#FBF9FD');p.setAttribute('stroke-width','11');p.setAttribute('stroke-linejoin','round');p.setAttribute('fill-rule','evenodd');
+  p.setAttribute('role','button');p.setAttribute('aria-label',r.n);p.dataset.k=r.k;
+  p.addEventListener('click',()=>toggle(r.k));$('regs').appendChild(p);
+  const t=document.createElementNS(NS,'text');t.setAttribute('class','rot');t.dataset.k=r.k;
+  const ws=r.n.split(' e ');ws.forEach((w,i)=>{const sp=document.createElementNS(NS,'tspan');sp.setAttribute('x',r.lx);sp.setAttribute('y',r.ly+(i-(ws.length-1)/2)*60+20);sp.textContent=(i>0?'e ':'')+w;t.appendChild(sp)});
+  $('rots').appendChild(t);
+});
+function toggle(k){sel.has(k)?sel.delete(k):sel.add(k);
+  document.querySelectorAll('.reg').forEach(p=>p.setAttribute('fill',sel.has(p.dataset.k)?ON:OFF(p.dataset.k)));
+  document.querySelectorAll('.rot').forEach(t=>t.classList.toggle('on',sel.has(t.dataset.k)));
+  const t=soma();$('ndom').textContent=fmt(t.dom);$('ncasa').textContent=fmt(t.casa);$('napt').textContent=fmt(t.apto);
+  $('escolhidas').textContent=sel.size?nomes():'Nenhuma região marcada';atual()}
+function soma(){let t={dom:0,casa:0,apto:0};D.R.forEach(r=>{if(sel.has(r.k)){t.dom+=r.dom;t.casa+=r.casa;t.apto+=r.apto}});return t}
+function nomes(){const n=D.R.filter(r=>sel.has(r.k)).map(r=>r.n);return n.join(' · ')}
+
+/* navegação */
+function atual(){const ok=[!!st.formato,sel.size>0,!!st.lojas,!!st.prazo][passo];$('seguir').disabled=passo<4?!ok:false}
+function ir(n){passo=Math.max(0,Math.min(4,n));
+  document.querySelectorAll('.passo').forEach(s=>s.classList.toggle('on',+s.dataset.p===passo));
+  document.querySelectorAll('#prog i').forEach((i,k)=>i.classList.toggle('on',k<=passo));
+  $('voltar').hidden=passo===0;$('navbar').hidden=passo===4;$('seguir').textContent=passo===3?'Ver meu plano':'Continuar';
+  if(passo===4)resumo();atual();window.scrollTo({top:0,behavior:'smooth'})}
+$('seguir').onclick=()=>ir(passo+1);$('voltar').onclick=()=>ir(passo-1);
+$('refazer').onclick=()=>ir(0);
+
+function resumo(){
+  const t=soma();
+  $('rFormato').textContent=st.formato;$('rRegiao').textContent=nomes();
+  $('rNums').textContent=fmt(t.dom)+' ('+fmt(t.casa)+' casas, '+fmt(t.apto)+' apartamentos)';
+  $('rLojas').textContent=st.lojas;$('rPrazo').textContent=st.prazo;
+  const msg='Oi! Vi no saquinho de pão da PremiaPão e montei minha Lavô! em Indaiatuba. '+
+    'Formato: '+st.formato+'. Regiões: '+nomes().split(' · ').join(', ')+' ('+fmt(t.dom)+' domicílios, '+fmt(t.casa)+' casas e '+fmt(t.apto)+' apartamentos, pelo Censo 2022). '+
+    'Investimento: '+st.lojas+'. Quero começar: '+st.prazo.toLowerCase()+'. Quero conversar.';
+  if(WHATS){$('falar').href='https://wa.me/'+WHATS+'?text='+encodeURIComponent(msg)}
+  else{const q=new URLSearchParams({utm_source:'premiapao',utm_medium:'saquinho_de_pao',utm_campaign:'indaiatuba_2027'});$('falar').href='https://lavobrasil.com.br/franquia/?'+q}
+}
+</script>
+</body>
+</html>
