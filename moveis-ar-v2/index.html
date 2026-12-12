@@ -29,6 +29,11 @@
   .passos ol{margin:6px 0 0;padding-left:20px}
   .semar{display:none;text-align:center;font-size:14px;color:var(--cinza);margin-top:10px}
   .btn{display:block;width:100%;text-align:center;padding:15px;border-radius:12px;font-size:16px;font-weight:700;text-decoration:none;margin-top:14px;background:var(--esc);color:#fff}
+  .arwa{display:none;position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:#25d366;color:#fff;border:0;border-radius:40px;padding:14px 24px;font-size:17px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.3);white-space:nowrap}
+  model-viewer[ar-status="session-started"] .arwa{display:block}
+  .volta{display:none;background:#fff;border:2px solid #25d366;border-radius:14px;padding:14px 16px;margin-top:14px;text-align:center}
+  .volta b{display:block;font-size:17px;margin-bottom:4px}
+  .volta .btn{background:#25d366;margin-top:10px}
   .aviso{font-size:12px;color:var(--cinza);margin-top:14px}
   footer{text-align:center;font-size:12px;color:var(--cinza);padding:16px 16px 28px}
 </style>
@@ -46,7 +51,8 @@
     <button data-i="2"><span>🍽️</span>Mesa</button>
   </div>
   <model-viewer id="mv" src="sofa.glb" alt="Móvel em 3D" ar ar-modes="webxr quick-look" ar-scale="fixed" ar-placement="floor" camera-controls touch-action="pan-y" shadow-intensity="1" camera-orbit="30deg 75deg auto" variant-name="Champagne">
-    <button slot="ar-button" class="arbtn">📱 Ver na minha sala</button>
+    <button slot="ar-button" class="arbtn" id="arbtn">📱 Ver na minha sala</button>
+    <button class="arwa" id="arwa">💬 Pedir orçamento</button>
   </model-viewer>
   <div class="semar" id="semar">Abra esta página no celular pra ver o móvel no chão da sua casa.</div>
 
@@ -57,28 +63,41 @@
     <ol><li>Toque em <b>Ver na minha sala</b>.</li><li>Aponte o celular pro chão e mexa devagar.</li><li>O móvel aparece no tamanho real. Dê a volta pra ver de todos os lados.</li></ol>
   </div>
 
-  <a class="btn" id="loja" target="_blank" rel="noopener">Quero ver esse móvel na loja</a>
+  <div class="volta" id="volta"><b>Gostou de como ficou?</b>Peça o orçamento desse móvel, na cor que você escolheu.<a class="btn" id="loja2" target="_blank" rel="noopener">💬 Pedir orçamento no WhatsApp</a></div>
+  <a class="btn" id="loja" target="_blank" rel="noopener">💬 Pedir orçamento no WhatsApp</a>
   <p class="aviso">A câmera abre só no seu celular. Nenhuma imagem é gravada ou enviada.</p>
 </main>
 <footer>Anúncio de demonstração · PremiaPão Indaiatuba<br>Modelos 3D: "Glam Velvet Sofa" (Wayfair, Khronos Group, CC BY 4.0) e "Sheen Chair" (Wayfair, Khronos Group, CC0)</footer>
 <script>
 const mv=document.getElementById('mv');
+const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+// No iPhone o tecido de veludo vira manchas; usa a versão com cor lisa e o botão de orçamento da Apple.
+const QL='#callToAction='+encodeURIComponent('Pedir orçamento')+'&checkoutTitle='+encodeURIComponent('Casa Pena Móveis')+'&checkoutSubtitle='+encodeURIComponent('Orçamento pelo WhatsApp');
+let wa='';
 const M=[
- {nome:'sofá',src:'sofa.glb',cores:[['Champagne','Champagne','#d8c3a5'],['Navy','Azul marinho','#26324f'],['Gray','Cinza','#8d8f93'],['Black','Preto','#222'],['Pale Pink','Rosa claro','#e8c4c4']]},
+ {nome:'sofá',src:'sofa.glb',ios:'sofa-ios.glb',cores:[['Champagne','Champagne','#d8c3a5'],['Navy','Azul marinho','#26324f'],['Gray','Cinza','#8d8f93'],['Black','Preto','#222'],['Pale Pink','Rosa claro','#e8c4c4']]},
  {nome:'poltrona',src:'poltrona.glb',cores:[['Mango Velvet','Manga','#e0a030'],['Peacock Velvet','Azul pavão','#1f5f6b']]},
  {nome:'mesa de jantar',src:'mesa.glb',cores:[]}
 ];
 let atual=0,cor=null;
-function link(){const c=cor?' (cor '+cor+')':'';document.getElementById('loja').href='https://wa.me/5519999007766?text='+encodeURIComponent('Oi! Vi '+(atual===2?'a ':'o ')+M[atual].nome+c+' na minha casa pelo saquinho de pão. Quero ver na loja.');}
+function link(){const c=cor?' (cor '+cor+')':'';wa='https://wa.me/5519999007766?text='+encodeURIComponent('Oi! Vi '+(atual===2?'a ':'o ')+M[atual].nome+c+' na minha casa pelo saquinho de pão. Quero um orçamento.');document.getElementById('loja').href=wa;document.getElementById('loja2').href=wa;}
 function cores(){const box=document.getElementById('cores'),lbl=document.getElementById('corlbl');box.innerHTML='';
   const cs=M[atual].cores; if(!cs.length){cor=null;lbl.textContent='';link();return;}
   cs.forEach(([v,n,h],k)=>{const b=document.createElement('button');b.style.background=h;b.setAttribute('aria-label',n);if(k===0)b.className='on';
     b.onclick=()=>{mv.variantName=v;cor=n;box.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');lbl.textContent='Cor: '+n;link();};box.appendChild(b);});
   cor=cs[0][1];lbl.textContent='Cor: '+cor;link();}
-function escolhe(i){atual=i;mv.src=M[i].src;mv.variantName=M[i].cores.length?M[i].cores[0][0]:null;
+function escolhe(i){atual=i;mv.src=(IOS&&M[i].ios?M[i].ios:M[i].src)+(IOS?QL:'');mv.variantName=M[i].cores.length?M[i].cores[0][0]:null;
   document.querySelectorAll('#cat button').forEach((b,k)=>b.classList.toggle('on',k===i));cores();}
 document.querySelectorAll('#cat button').forEach(b=>b.onclick=()=>escolhe(+b.dataset.i));
 mv.addEventListener('load',()=>{if(!mv.canActivateAR)document.getElementById('semar').style.display='block';});
+// botão dentro da realidade aumentada (Android) e botão da Apple (iPhone)
+document.getElementById('arwa').onclick=()=>{window.location.href=wa;};
+mv.addEventListener('quick-look-button-tapped',()=>{window.location.href=wa;});
+// quando a pessoa volta da realidade aumentada, mostra o pedido de orçamento
+function mostraVolta(){const v=document.getElementById('volta');if(v.style.display==='block')return;v.style.display='block';document.getElementById('loja').style.display='none';v.scrollIntoView({behavior:'smooth',block:'center'});}
+let foiAR=false;
+document.getElementById('arbtn').addEventListener('click',()=>{foiAR=true;setTimeout(mostraVolta,1500);});
+mv.addEventListener('ar-status',e=>{if(foiAR&&e.detail.status==='not-presenting')mostraVolta();});
 escolhe(0);
 </script>
 </body>
