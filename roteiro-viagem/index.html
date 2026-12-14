@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pra onde você vai em 2027? | Demonstração PremiaPão</title>
+<meta name="description" content="Responda 8 perguntas rápidas e descubra o seu perfil de viajante, 3 destinos que combinam com você e os feriadões de 2027.">
+<style>
+  :root{--esc:#0f3b4c;--des:#f29b38;--mar:#1f8a9e;--fundo:#f4f1ec;--texto:#1d2a30;--cinza:#6b767c}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.45}
+  header{background:linear-gradient(160deg,#0f3b4c 0%,#1f6f80 70%,#2a8a8f 100%);color:#fff;padding:22px 18px 26px;position:relative;overflow:hidden}
+  header:after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,#f6b25e 0%,rgba(246,178,94,0) 70%);opacity:.55}
+  .marca{font-weight:800;letter-spacing:.08em;font-size:13px;color:#f6c483;position:relative}
+  h1{margin:8px 0 6px;font-size:26px;line-height:1.18;position:relative}
+  header p{margin:0;opacity:.88;font-size:15px;position:relative}
+  main{max-width:560px;margin:0 auto;padding:16px}
+  .barra{height:6px;background:#e2ddd4;border-radius:6px;margin:2px 0 14px;overflow:hidden}
+  .barra i{display:block;height:100%;width:0;background:var(--des);transition:width .3s}
+  .passo{font-size:13px;color:var(--cinza);margin-bottom:4px}
+  .card{background:#fff;border-radius:16px;padding:18px 16px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+  .card h2{margin:0 0 14px;font-size:20px;line-height:1.25}
+  .ops{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ops.um{grid-template-columns:1fr}
+  .ops button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:13px 12px;border:1.5px solid #ddd6cb;background:#fff;border-radius:12px;font-size:15.5px;color:var(--texto);font-weight:600;cursor:pointer}
+  .ops button small{font-weight:400;color:var(--cinza);font-size:13px}
+  .ops button .ic{font-size:22px;line-height:1}
+  .ops button.on{border-color:var(--esc);background:var(--esc);color:#fff}
+  .ops button.on small{color:#cfe3e8}
+  .nav{display:flex;justify-content:space-between;margin-top:12px}
+  .voltar{background:none;border:0;color:var(--cinza);font-size:15px;padding:8px 0;cursor:pointer}
+  #res{display:none}
+  .perfil{background:linear-gradient(150deg,#0f3b4c,#1f6f80);color:#fff;border-radius:18px;padding:20px 18px}
+  .perfil .tag{font-size:12.5px;letter-spacing:.08em;font-weight:800;color:#f6c483}
+  .perfil h2{margin:6px 0 6px;font-size:25px;line-height:1.15}
+  .perfil p{margin:0;opacity:.9;font-size:15px}
+  h3{font-size:17px;margin:22px 0 10px}
+  .dest{display:flex;gap:12px;background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .dest .foto{flex:0 0 74px;height:74px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:34px}
+  .dest b{display:block;font-size:16.5px}
+  .dest .onde{font-size:13px;color:var(--cinza)}
+  .dest .txt{font-size:14px;margin-top:3px}
+  .dest .meta{font-size:12.5px;color:var(--mar);margin-top:4px;font-weight:600}
+  .fer{background:#fff;border-radius:14px;padding:4px 14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .fer div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eee7dc;font-size:14.5px}
+  .fer div:last-child{border-bottom:0}
+  .fer span:last-child{color:var(--mar);font-weight:600;text-align:right}
+  .fer .esc{background:#fff6ea;margin:0 -14px;padding:10px 14px}
+  .btn{display:block;width:100%;text-align:center;padding:16px;border-radius:12px;font-size:16.5px;font-weight:700;text-decoration:none;margin-top:16px;background:#25a35a;color:#fff}
+  .sub{font-size:13.5px;color:var(--cinza);text-align:center;margin-top:8px}
+  .refazer{display:block;margin:14px auto 0;background:none;border:0;color:var(--mar);font-size:15px;text-decoration:underline;cursor:pointer}
+  .aviso{font-size:12.5px;color:var(--cinza);margin-top:16px}
+  footer{text-align:center;font-size:12px;color:var(--cinza);padding:16px 16px 28px}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">BÚSSOLA VIAGENS · INDAIATUBA</div>
+  <h1>Pra onde você vai em 2027?</h1>
+  <p>Perguntas rápidas. No fim você recebe o seu perfil de viajante, 3 destinos que combinam com você e os feriadões do ano.</p>
+</header>
+<main>
+  <div id="quiz">
+    <div class="passo" id="passo"></div>
+    <div class="barra"><i id="prog"></i></div>
+    <div class="card"><h2 id="perg"></h2><div class="ops" id="ops"></div></div>
+    <div class="nav"><button class="voltar" id="voltar" type="button">← Voltar</button></div>
+  </div>
+  <div id="res"></div>
+  <p class="aviso">Sugestões ilustrativas. Preço, disponibilidade e melhor roteiro dependem da data e só a agência confirma. Datas de feriado conforme o calendário nacional e o estadual de SP. Nenhum dado seu é gravado.</p>
+</main>
+<footer>Anúncio de demonstração · PremiaPão Indaiatuba</footer>
+<script>
+const WHATS='5519999007766';
+const P=[
+ {k:'quem',t:'Quem vai nessa viagem?',o:[['sozinho','🎒','Só eu'],['casal','💑','Casal'],['familia','👨‍👩‍👧','Família com crianças'],['amigos','🥂','Turma de amigos']]},
+ {k:'pessoas',t:'Quantas pessoas vão, contando você?',se:()=>R.quem==='familia'||R.quem==='amigos',o:[['2','','2'],['3','','3'],['4','','4'],['5+','','5 ou mais']]},
+ {k:'cenario',t:'Qual cenário faz o seu coração bater mais forte?',o:[['praia','🏖️','Praia','mar, sol e água de coco'],['serra','🏔️','Serra','friozinho, lareira e fondue'],['cidade','🏙️','Cidade','passeios, museus e comida boa'],['natureza','🌿','Natureza','trilha, cachoeira e bicho'],['parque','🎢','Parques','diversão pra criançada (e pros adultos)']]},
+ {k:'longe',t:'Nacional ou internacional?',o:[['nac','🇧🇷','Brasil'],['int','✈️','Exterior'],['tanto','🧭','Tanto faz, me surpreenda']]},
+ {k:'tempo',t:'Quanto tempo de viagem?',o:[['curta','','Feriadão','3 ou 4 dias'],['semana','','Uma semana','5 a 8 dias'],['longa','','Férias de verdade','10 dias ou mais']]},
+ {k:'quando',t:'Quando você quer ir?',o:[['feriado','📅','Num feriadão de 2027'],['julho','❄️','Férias de julho'],['fim','🎄','Fim de ano'],['flex','🤷','Ainda não sei']]},
+ {k:'ritmo',t:'Na viagem, você prefere…',o:[['descansar','😌','Descansar','pé na areia, sem horário'],['equilibrio','⚖️','Um pouco de cada'],['tudo','📸','Ver tudo','roteiro cheio, aproveitar cada hora']]},
+ {k:'verba',t:'Quanto quer investir por pessoa, mais ou menos?',o:[['1','','Até R$ 2 mil'],['2','','De R$ 2 mil a R$ 5 mil'],['3','','De R$ 5 mil a R$ 10 mil'],['4','','Acima de R$ 10 mil']]},
+];
+// nome, onde, cenarios, int, custo(1 a 4), dias minimos, combina com, frase, melhor epoca, cor, emoji
+const D=[
+ ['Ubatuba e Ilhabela','Litoral Norte de SP, de carro',['praia','natureza'],0,1,3,'todos','Mais de 100 praias a poucas horas de casa, sem aeroporto.','o ano todo, mais sol de dez a mar','#2a9db5','🏝️'],
+ ['Porto de Galinhas','Pernambuco',['praia'],0,2,5,'familia casal','Piscinas naturais de água morna, ótimas pra crianças.','set a mar','#1f8aa8','🐠'],
+ ['Maceió e Maragogi','Alagoas',['praia'],0,2,5,'familia casal','O "Caribe brasileiro", com mar azul e calmo.','set a mar','#1c9cc2','🌊'],
+ ['Jericoacoara','Ceará',['praia','natureza'],0,3,6,'casal amigos sozinho','Dunas, lagoas e o pôr do sol mais aplaudido do Brasil.','jul a dez','#d8913a','🌅'],
+ ['Florianópolis','Santa Catarina',['praia','cidade'],0,2,4,'todos','Praia de dia, restaurante bom à noite. Voo direto de Viracopos.','dez a mar','#2b8fb0','⛱️'],
+ ['Fernando de Noronha','Pernambuco',['praia','natureza'],0,4,5,'casal sozinho','O mar mais bonito do país, com golfinhos e tartarugas.','ago a dez','#127c95','🐢'],
+ ['Campos do Jordão','Serra da Mantiqueira, de carro',['serra'],0,1,3,'casal familia','Fondue, lareira e clima europeu a 3 horas de casa.','mai a ago','#5c6f8a','🫕'],
+ ['Gramado e Canela','Rio Grande do Sul',['serra','cidade'],0,2,4,'todos','Chocolate, parques e o Natal Luz mais famoso do país.','jun a ago e nov a jan','#7a5c8a','🍫'],
+ ['Monte Verde','Minas Gerais, de carro',['serra','natureza'],0,1,3,'casal','Chalé, trilha leve e silêncio. Perfeito pra recarregar.','abr a set','#55806a','🌲'],
+ ['Bonito','Mato Grosso do Sul',['natureza'],0,3,5,'familia casal amigos','Flutuação em rio de água cristalina no meio dos peixes.','dez a mar e jul','#2f8f6a','🐟'],
+ ['Foz do Iguaçu','Paraná',['natureza','cidade'],0,2,3,'todos','As Cataratas de perto e um pulo na Argentina e no Paraguai.','o ano todo','#3c8a5a','💦'],
+ ['Rio de Janeiro','Rio de Janeiro',['cidade','praia'],0,2,3,'todos','Cristo, Pão de Açúcar e praia no mesmo dia.','o ano todo','#c4683a','🗻'],
+ ['Olímpia','Interior de SP, de carro',['parque'],0,1,3,'familia amigos','Parques aquáticos de água quente pra criançada gastar energia.','o ano todo','#e0883a','💧'],
+ ['Beto Carrero e Balneário','Santa Catarina',['parque','praia'],0,2,4,'familia amigos','O maior parque do país com praia do lado.','o ano todo','#d6573f','🎠'],
+ ['Buenos Aires','Argentina',['cidade'],1,2,3,'casal amigos sozinho','Tango, parrilla e vinho, a 3 horas de voo.','mar a mai e set a nov','#5470a8','💃'],
+ ['Santiago e a neve','Chile',['serra','cidade'],1,3,4,'familia casal amigos','Ver neve pela primeira vez e visitar vinícolas.','jun a set','#6a7fa8','⛷️'],
+ ['Bariloche','Argentina',['serra','natureza'],1,3,5,'familia casal','Lagos, montanhas e esqui na Patagônia.','jul a set','#4f6d8f','🏔️'],
+ ['Cancún e Riviera Maya','México',['praia'],1,3,6,'casal amigos familia','Resorts all inclusive e mar turquesa do Caribe.','dez a abr','#1aa3b8','🍹'],
+ ['Punta Cana','República Dominicana',['praia'],1,3,6,'familia casal','All inclusive pé na areia, ideal pra descansar.','dez a abr','#20a7a0','🥥'],
+ ['Orlando','Estados Unidos',['parque','cidade'],1,4,7,'familia amigos','Disney e Universal: a viagem que as crianças nunca esquecem.','o ano todo','#3d5fb8','🏰'],
+ ['Lisboa e Porto','Portugal',['cidade'],1,4,8,'casal sozinho amigos','História, pastel de nata e a nossa língua do outro lado do mar.','abr a out','#b8573a','🚋'],
+];
+// feriadoes de 2027 (nacionais e estaduais de SP); "emenda" = precisa de um dia de folga
+const F=[
+ ['Carnaval','6 a 9 de fevereiro','sábado a terça'],
+ ['Sexta-feira Santa','26 a 28 de março','sexta a domingo'],
+ ['Corpus Christi','27 a 30 de maio','com emenda na sexta'],
+ ['Revolução Constitucionalista (SP)','9 a 11 de julho','sexta a domingo'],
+ ['Independência','4 a 7 de setembro','com emenda na segunda'],
+ ['Nossa Senhora Aparecida','9 a 12 de outubro','com emenda na segunda'],
+ ['Finados','30 de outubro a 2 de novembro','com emenda na segunda'],
+ ['Proclamação da República','13 a 15 de novembro','sábado a segunda'],
+];
+const PERFIL={praia:['Pé na areia','Pra você, viagem boa tem cheiro de protetor solar e som de mar.'],serra:['Friozinho e lareira','Você troca fácil o calor por um fondue e uma manta no fim da tarde.'],cidade:['Explorador de cidades','Você quer andar, provar, descobrir. Cada esquina é um passeio.'],natureza:['Aventureiro da natureza','Trilha, cachoeira e céu estrelado: é aí que você se sente em casa.'],parque:['Diversão sem fim','Fila de montanha-russa não assusta. O que importa é a risada no fim do dia.']};
+const COMP={sozinho:'pra quem viaja sozinho',casal:'a dois',familia:'em família',amigos:'com a turma'};
+const R={};let i=0;const $=id=>document.getElementById(id);
+const A=()=>P.filter(p=>!p.se||p.se());
+function mostra(){
+  const L=A(),p=L[i];$('passo').textContent=`Pergunta ${i+1} de ${L.length}`;$('prog').style.width=(i/L.length*100)+'%';
+  $('perg').textContent=p.t;const um=p.o.length===3||p.k==='cenario';$('ops').className='ops'+(um?' um':'');
+  $('ops').innerHTML=p.o.map(o=>`<button type="button" data-v="${o[0]}" class="${R[p.k]===o[0]?'on':''}">${o[1]?`<span class="ic">${o[1]}</span>`:''}${o[2]}${o[3]?`<small>${o[3]}</small>`:''}</button>`).join('');
+  $('ops').querySelectorAll('button').forEach(b=>b.onclick=()=>{R[p.k]=b.dataset.v;if(p.k==='quem'){if(R.quem==='sozinho')R.pessoas='1';else if(R.quem==='casal')R.pessoas='2';else if(R.pessoas==='1')delete R.pessoas;}b.classList.add('on');setTimeout(()=>{if(++i<A().length)mostra();else resultado();},180);});
+  $('voltar').style.visibility=i?'visible':'hidden';
+}
+$('voltar').onclick=()=>{if(i>0){i--;mostra();}};
+function pontua(d){
+  let s=0;const [,,cen,int,custo,dmin,com]=d;
+  if(cen[0]===R.cenario)s+=6;else if(cen.includes(R.cenario))s+=4;
+  if(R.longe==='nac')s+=int?-10:2;else if(R.longe==='int')s+=int?3:-10;
+  const v=+R.verba;s+=custo<=v?2-(v-custo)*0.4:-(custo-v)*4;
+  const dias=R.tempo==='curta'||R.quando==='feriado'?4:R.tempo==='semana'?8:15;
+  if(dmin>dias)s-=6;
+  if(com==='todos'||com.includes(R.quem))s+=2;
+  if(R.quando==='julho'&&/jul|jun/.test(d[8]))s+=1.5;
+  if(R.ritmo==='descansar'&&cen.includes('praia'))s+=1;
+  if(R.ritmo==='tudo'&&cen.includes('cidade'))s+=1;
+  return s;
+}
+function resultado(){
+  $('prog').style.width='100%';$('quiz').style.display='none';
+  const top=D.map(d=>[pontua(d),d]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]);
+  const pf=PERFIL[R.cenario];
+  const curtos=top.filter(d=>d[5]<=4);
+  const sug=curtos.length?curtos[0][0]:'um destino de carro, perto de casa';
+  let fer=F.map(f=>`<div class="${R.quando==='feriado'?'esc':''}"><span><b>${f[0]}</b><br>${f[1]}</span><span>${f[2]}</span></div>`).join('');
+  const quemTxt={sozinho:'só eu',casal:'casal',familia:'família com crianças',amigos:'turma de amigos'}[R.quem];
+  const lbl=k=>{const o=P.find(p=>p.k===k).o.find(o=>o[0]===R[k]);return o?o[2]:R[k];};
+  const msg=`Oi! Vi no saquinho de pão e fiz o teste "Pra onde você vai em 2027?".\n\nMeu perfil: ${pf[0]} ${COMP[R.quem]}.\nQuem vai: ${quemTxt}, ${lbl('pessoas')} ${R.pessoas==='1'?'pessoa':'pessoas'}.\nCenário: ${lbl('cenario')}. Destino: ${lbl('longe')}.\nTempo: ${lbl('tempo')}. Quando: ${lbl('quando')}.\nRitmo: ${lbl('ritmo')}. Investimento por pessoa: ${lbl('verba')}.\n\nDestinos que me interessaram: ${top.map(d=>d[0]).join(', ')}.\n\nPode montar uma cotação pra mim?`;
+  $('res').innerHTML=`
+   <div class="perfil"><div class="tag">O SEU PERFIL DE VIAJANTE</div><h2>${pf[0]} ${COMP[R.quem]}</h2><p>${pf[1]}</p></div>
+   <h3>3 destinos que combinam com você</h3>
+   ${top.map(d=>`<div class="dest"><div class="foto" style="background:linear-gradient(150deg,${d[9]},${d[9]}cc)">${d[10]}</div><div><b>${d[0]}</b><span class="onde">${d[1]}</span><div class="txt">${d[7]}</div><div class="meta">Melhor época: ${d[8]} · ${'$'.repeat(d[4])}</div></div></div>`).join('')}
+   <h3>Os seus feriadões de 2027</h3>
+   <div class="fer">${fer}</div>
+   <p class="sub" style="text-align:left">Num feriadão, ${sug} já cabe. Quem reserva antes escolhe voo e hotel com mais calma.</p>
+   <a class="btn" href="https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Quero uma cotação deste roteiro</a>
+   <div class="sub">A mensagem já vai pronta com as suas respostas. Um consultor monta o roteiro com você.</div>
+   <button class="refazer" type="button" onclick="location.reload()">Refazer o teste</button>`;
+  $('res').style.display='block';window.scrollTo({top:0,behavior:'smooth'});
+}
+mostra();
+</script>
+</body>
+</html>
