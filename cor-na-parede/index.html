@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Veja a cor na sua parede | Demonstração PremiaPão</title>
+<meta name="description" content="Tire uma foto da parede e veja como fica com outra cor antes de comprar a tinta.">
+<style>
+  :root{--esc:#2b2a33;--des:#c2456e;--fundo:#f5f3f1;--texto:#1f1d24;--cinza:#6c6870}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.45}
+  header{background:var(--esc);color:#fff;padding:20px 18px 24px}
+  .marca{font-weight:800;letter-spacing:.06em;font-size:13px;color:#f3a6c0}
+  h1{margin:8px 0 6px;font-size:25px;line-height:1.2}
+  header p{margin:0;opacity:.85;font-size:15px}
+  main{max-width:640px;margin:0 auto;padding:16px}
+  .box{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .box h2{font-size:16px;margin:0 0 10px}
+  .foto{display:block;text-align:center;padding:16px;border:2px dashed #cfc9cc;border-radius:12px;font-weight:700;color:var(--esc);cursor:pointer}
+  .foto input{display:none}
+  #area{display:none}
+  canvas{width:100%;height:auto;border-radius:12px;display:block;touch-action:manipulation;background:#ddd}
+  .dica{font-size:13.5px;color:var(--cinza);margin:8px 0 0}
+  .cores{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  .cores button{aspect-ratio:1;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #d6d0d3;padding:0}
+  .cores button.on{box-shadow:0 0 0 3px var(--esc)}
+  #nome{margin-top:8px;font-weight:700;font-size:15px}
+  .acoes{display:flex;gap:8px;margin-top:10px}
+  .acoes button{flex:1;padding:10px 4px;border:1.5px solid #d6d0d3;background:#fff;border-radius:10px;font-size:14px;color:var(--texto)}
+  .ajuste{font-size:14px;color:var(--cinza);margin-top:10px}
+  .ajuste input{width:100%}
+  .med{display:flex;gap:10px}
+  .med label{flex:1;font-size:14px;color:var(--cinza)}
+  .med input{width:100%;margin-top:4px;padding:10px;border:1.5px solid #d6d0d3;border-radius:10px;font-size:18px;font-weight:700}
+  .lt{margin-top:10px;font-size:15px}
+  .lt b{font-size:20px;color:var(--des)}
+  .btn{display:block;width:100%;text-align:center;padding:15px;border-radius:12px;font-size:16px;font-weight:700;text-decoration:none;margin-top:12px;background:var(--des);color:#fff}
+  .aviso{font-size:12.5px;color:var(--cinza);margin-top:12px}
+  footer{text-align:center;font-size:12px;color:var(--cinza);padding:16px 16px 28px}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">AQUARELA DE CASA · TINTAS</div>
+  <h1>Veja a cor nova na sua parede antes de comprar</h1>
+  <p>Tire uma foto, toque na parede e troque a cor.</p>
+</header>
+<main>
+  <div class="box">
+    <label class="foto" id="btnFoto">📷 Tirar ou escolher foto da parede<input type="file" id="arq" accept="image/*"></label>
+    <div id="area">
+      <canvas id="cv"></canvas>
+      <p class="dica" id="dica">Toque na parede que você quer pintar. Pode tocar em mais de uma.</p>
+      <div class="acoes">
+        <button type="button" id="antes">Segure p/ ver antes</button>
+        <button type="button" id="desf">Desfazer</button>
+        <button type="button" id="nova">Nova foto</button>
+      </div>
+      <div class="ajuste">Pintou demais ou de menos? Ajuste a sensibilidade e toque de novo.<input type="range" id="tol" min="6" max="40" value="18"></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>Escolha a cor</h2>
+    <div class="cores" id="cores"></div>
+    <div id="nome"></div>
+  </div>
+
+  <div class="box">
+    <h2>Quanto de tinta eu preciso?</h2>
+    <div class="med">
+      <label>Largura da parede (m)<input id="pl" type="number" step="0.1" min="0" value="3.5" inputmode="decimal"></label>
+      <label>Altura (m)<input id="pa" type="number" step="0.1" min="0" value="2.6" inputmode="decimal"></label>
+    </div>
+    <div class="lt" id="lt"></div>
+  </div>
+
+  <a class="btn" id="orc" target="_blank" rel="noopener">Quero orçamento dessa cor</a>
+  <p class="aviso">Simulação pela foto: a cor na tela muda com a luz do ambiente e com o brilho do celular. Confira a cartela na loja antes de comprar. A conta de tinta considera 2 demãos e rendimento de 10 m² por litro. A foto fica só no seu celular, nada é enviado.</p>
+</main>
+<footer>Anúncio de demonstração · PremiaPão Indaiatuba</footer>
+<script>
+const CORES=[
+ ['Areia da Praia','#d9c3a0'],['Verde Sálvia','#9caf88'],['Azul Sereno','#7f9fb8'],['Terracota','#c06a45'],
+ ['Rosa Antigo','#c99a9a'],['Cinza Concreto','#9a9a96'],['Amarelo Ipê','#e6b93f'],['Verde Floresta','#4f6b4a'],
+ ['Azul Petróleo','#2f5d69'],['Lavanda','#a99bc2'],['Off White','#ece6da'],['Grafite','#4a4b50']];
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d',{willReadFrequently:true});
+let W,H,orig,mask,hist=[],cor=CORES[1];
+$('cores').innerHTML=CORES.map((c,i)=>`<button type="button" style="background:${c[1]}" data-i="${i}" aria-label="${c[0]}"></button>`).join('');
+document.querySelectorAll('#cores button').forEach(b=>b.onclick=()=>{
+  cor=CORES[+b.dataset.i];document.querySelectorAll('#cores button').forEach(x=>x.classList.remove('on'));b.classList.add('on');pinta();link();});
+document.querySelector('#cores button[data-i="1"]').classList.add('on');
+
+$('arq').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const img=new Image();
+  img.onload=()=>{
+    const esc=Math.min(1,1100/Math.max(img.width,img.height));
+    W=cv.width=Math.round(img.width*esc);H=cv.height=Math.round(img.height*esc);
+    ctx.drawImage(img,0,0,W,H);orig=ctx.getImageData(0,0,W,H);bordas();
+    mask=new Uint8Array(W*H);hist=[];
+    $('area').style.display='block';$('btnFoto').style.display='none';
+    URL.revokeObjectURL(img.src);
+  };
+  img.src=URL.createObjectURL(f);
+};
+$('nova').onclick=()=>{$('arq').value='';$('btnFoto').style.display='block';$('area').style.display='none';};
+
+function ycc(d,p){const r=d[p],g=d[p+1],b=d[p+2];
+  return [0.299*r+0.587*g+0.114*b,-0.169*r-0.331*g+0.5*b,0.5*r-0.419*g-0.081*b];}
+
+cv.addEventListener('click',e=>{
+  const rc=cv.getBoundingClientRect();
+  const x=Math.floor((e.clientX-rc.left)*W/rc.width),y=Math.floor((e.clientY-rc.top)*H/rc.height);
+  if(x<0||y<0||x>=W||y>=H)return;
+  hist.push(mask.slice());
+  preenche(x,y,+$('tol').value);pinta();
+  $('dica').textContent='Pronto! Troque a cor embaixo ou toque em outra parede.';
+});
+
+let ED;
+function bordas(){
+  const d=orig.data,Y=new Float32Array(W*H),B=new Float32Array(W*H);ED=new Float32Array(W*H);
+  for(let i=0;i<W*H;i++){const p=i*4;Y[i]=0.299*d[p]+0.587*d[p+1]+0.114*d[p+2];}
+  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;
+    B[i]=(Y[i-W-1]+Y[i-W]+Y[i-W+1]+Y[i-1]+Y[i]+Y[i+1]+Y[i+W-1]+Y[i+W]+Y[i+W+1])/9;}
+  for(let y=2;y<H-2;y++)for(let x=2;x<W-2;x++){const i=y*W+x;
+    const gx=(B[i-W+1]+2*B[i+1]+B[i+W+1])-(B[i-W-1]+2*B[i-1]+B[i+W-1]);
+    const gy=(B[i+W-1]+2*B[i+W]+B[i+W+1])-(B[i-W-1]+2*B[i-W]+B[i-W+1]);
+    ED[i]=Math.hypot(gx,gy);}
+  for(let x=0;x<W;x++){ED[x]=ED[x+W]=ED[(H-1)*W+x]=ED[(H-2)*W+x]=999;}
+  for(let y=0;y<H;y++){ED[y*W]=ED[y*W+1]=ED[y*W+W-1]=ED[y*W+W-2]=999;}
+}
+function preenche(sx,sy,tol){
+  const d=orig.data,s=ycc(d,(sy*W+sx)*4);
+  const tc=tol*0.8,ty=tol*4,te=tol*0.9;
+  const vis=new Uint8Array(W*H),pilha=[sy*W+sx];vis[sy*W+sx]=1;
+  while(pilha.length){
+    const i=pilha.pop();mask[i]=1;
+    const x=i%W,y=(i/W)|0;
+    const viz=[x>0?i-1:-1,x<W-1?i+1:-1,y>0?i-W:-1,y<H-1?i+W:-1];
+    for(const j of viz){
+      if(j<0||vis[j])continue;
+      vis[j]=1;
+      if(ED[j]>=te)continue;
+      const n=ycc(d,j*4);
+      if(Math.hypot(n[1]-s[1],n[2]-s[2])<tc&&Math.abs(n[0]-s[0])<ty)pilha.push(j);
+    }
+  }
+  // a borda fica de fora do preenchimento: cresce 2 pixels onde a cor ainda é parecida
+  for(let k=0;k<2;k++){const add=[];
+    for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;
+      if(!mask[i]&&(mask[i-1]||mask[i+1]||mask[i-W]||mask[i+W])){
+        const n=ycc(d,i*4);if(Math.hypot(n[1]-s[1],n[2]-s[2])<tc&&Math.abs(n[0]-s[0])<ty)add.push(i);}}
+    add.forEach(i=>mask[i]=1);}
+}
+
+function hex(h){return [1,3,5].map(k=>parseInt(h.substr(k,2),16));}
+function pinta(){
+  if(!orig)return;
+  const d=orig.data,out=ctx.createImageData(W,H),o=out.data;o.set(d);
+  let soma=0,n=0;
+  for(let i=0;i<W*H;i++)if(mask[i]){const p=i*4;soma+=0.299*d[p]+0.587*d[p+1]+0.114*d[p+2];n++;}
+  if(n){
+    const med=soma/n,[R,G,B]=hex(cor[1]);
+    for(let i=0;i<W*H;i++)if(mask[i]){
+      const p=i*4,y=0.299*d[p]+0.587*d[p+1]+0.114*d[p+2];
+      const k=Math.max(0.35,Math.min(1.5,y/med));
+      o[p]=Math.min(255,R*k);o[p+1]=Math.min(255,G*k);o[p+2]=Math.min(255,B*k);
+    }
+  }
+  ctx.putImageData(out,0,0);
+}
+$('desf').onclick=()=>{if(hist.length){mask=hist.pop();pinta();}};
+const ver=v=>{if(!orig)return;if(v)ctx.putImageData(orig,0,0);else pinta();};
+['mousedown','touchstart'].forEach(ev=>$('antes').addEventListener(ev,e=>{e.preventDefault();ver(1);}));
+['mouseup','mouseleave','touchend','touchcancel'].forEach(ev=>$('antes').addEventListener(ev,()=>ver(0)));
+
+function link(){
+  const a=Math.max(0,(+$('pl').value||0)*(+$('pa').value||0)),l=a*2/10;
+  const latas=l<=3.6?'1 galão de 3,6 L':(l<=18?Math.ceil(l/3.6)+' galões de 3,6 L':Math.ceil(l/18)+' latas de 18 L');
+  $('lt').innerHTML='Parede de '+a.toLocaleString('pt-BR',{maximumFractionDigits:1})+' m²: <b>'+l.toLocaleString('pt-BR',{maximumFractionDigits:1})+' litros</b> ('+latas+')';
+  $('nome').textContent='Cor escolhida: '+cor[0];
+  const msg='Oi! Vi no saquinho de pão e testei a cor '+cor[0]+' na minha parede. Preciso de uns '+l.toLocaleString('pt-BR',{maximumFractionDigits:1})+' litros ('+latas+'). Pode me passar um orçamento?';
+  $('orc').href='https://wa.me/5519999007766?text='+encodeURIComponent(msg);
+}
+document.querySelectorAll('.med input').forEach(i=>i.oninput=link);
+link();
+</script>
+</body>
+</html>
