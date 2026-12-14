@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como está o Wi-Fi em cada cômodo? | Demonstração PremiaPão</title>
+<meta name="description" content="Meça a internet em cada cômodo da sua casa e veja onde o Wi-Fi está fraco.">
+<style>
+  :root{--esc:#122b45;--ciano:#19b6d2;--fundo:#f2f5f8;--texto:#17222d;--cinza:#66727e;--ok:#2e9e5b;--bom:#7aa83a;--med:#e08a00;--alto:#d23c2f}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.45}
+  header{background:var(--esc);color:#fff;padding:20px 18px 24px}
+  .marca{font-weight:800;letter-spacing:.06em;font-size:13px;color:var(--ciano)}
+  h1{margin:8px 0 6px;font-size:25px;line-height:1.2}
+  header p{margin:0;opacity:.85;font-size:15px}
+  main{max-width:560px;margin:0 auto;padding:16px}
+  .card{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .card h3{margin:0 0 8px;font-size:16px}
+  .passo{font-size:14.5px;margin:0 0 8px}
+  label.conf{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:600}
+  label.conf input{width:22px;height:22px;margin-top:1px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips button{padding:10px 12px;border:1.5px solid #cfd6dd;background:#fff;border-radius:999px;font-size:15px;color:var(--texto)}
+  .chips button.feito{border-color:var(--esc);background:#e8eef4}
+  .chips button:disabled{opacity:.45}
+  #status{display:none;margin-top:12px;font-size:15px;font-weight:600}
+  .barra{height:6px;background:#e3e5e7;border-radius:6px;margin-top:8px;overflow:hidden}
+  .barra i{display:block;height:100%;width:0;background:var(--ciano);transition:width .2s}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  td{padding:8px 4px;border-bottom:1px solid #eef1f4}
+  td.n{text-align:right;white-space:nowrap}
+  .tag{display:inline-block;padding:2px 8px;border-radius:8px;color:#fff;font-size:12.5px;font-weight:700}
+  #diag{display:none;border-radius:16px;padding:18px;color:#fff;margin-bottom:12px}
+  #diag h2{margin:0 0 6px;font-size:21px}
+  #diag p{margin:0 0 6px;font-size:15px}
+  .btn{display:none;width:100%;text-align:center;padding:15px;border-radius:12px;font-size:16px;font-weight:700;text-decoration:none;margin-top:4px;background:var(--ciano);color:var(--esc)}
+  .aviso{font-size:12.5px;color:var(--cinza);margin-top:12px}
+  .alerta{display:none;background:#fff4e0;border:1px solid #f0c27a;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+  footer{text-align:center;font-size:12px;color:var(--cinza);padding:16px 16px 28px}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">SINAL PLENO · REDES WI-FI</div>
+  <h1>Como está o Wi-Fi em cada cômodo?</h1>
+  <p>Ande pela casa com o celular e meça cada cômodo. No fim você vê onde o sinal está fraco.</p>
+</header>
+<main>
+  <div class="card">
+    <p class="passo"><b>1.</b> Confirme que o celular está no Wi-Fi de casa, não no 4G ou 5G.</p>
+    <label class="conf"><input type="checkbox" id="wifi"> Estou conectado no Wi-Fi de casa</label>
+    <div class="alerta" id="alerta4g">Parece que o celular está usando a rede móvel. Ligue o Wi-Fi antes de medir, senão o resultado não vale.</div>
+  </div>
+  <div class="card">
+    <p class="passo"><b>2.</b> Comece perto do roteador. Depois vá até cada cômodo e toque no nome dele.</p>
+    <div class="chips" id="chips"></div>
+    <div id="status"><span id="stxt">Medindo...</span><div class="barra"><i id="prog"></i></div></div>
+  </div>
+  <div class="card" id="tabcard" style="display:none">
+    <h3>Resultado por cômodo</h3>
+    <table id="tab"></table>
+  </div>
+  <div id="diag"></div>
+  <a class="btn" id="orc" target="_blank" rel="noopener">Quero melhorar o Wi-Fi da minha casa</a>
+  <p class="aviso">A medição mostra a velocidade que chega ao celular em cada ponto. Ela junta o sinal do Wi-Fi e o plano de internet, por isso o que importa é a diferença entre os cômodos. O teste usa cerca de 10 MB por cômodo. Nenhum dado seu é gravado.</p>
+</main>
+<footer>Anúncio de demonstração · PremiaPão Indaiatuba</footer>
+<script>
+const COMODOS=['Perto do roteador','Sala','Cozinha','Quarto 1','Quarto 2','Quarto 3','Escritório','Área externa'];
+const res={};
+const $=id=>document.getElementById(id);
+const con=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+function checa4g(){ if(con&&con.type==='cellular'){$('alerta4g').style.display='block';} }
+checa4g(); if(con&&con.addEventListener)con.addEventListener('change',checa4g);
+$('chips').innerHTML=COMODOS.map((c,i)=>`<button type="button" data-i="${i}">${c}</button>`).join('');
+document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>medir(COMODOS[+b.dataset.i],b));
+
+async function baixar(arq,onp){
+  const t0=performance.now();
+  const r=await fetch(arq+'?r='+Math.random(),{cache:'no-store'});
+  const reader=r.body.getReader(); let n=0, t1=null;
+  const total=+r.headers.get('content-length')||0;
+  for(;;){const {done,value}=await reader.read(); if(done)break; if(t1===null)t1=performance.now(); n+=value.length; if(onp&&total)onp(n/total);}
+  const t2=performance.now();
+  const seg=Math.max((t2-(t1??t0))/1000,0.001);
+  return n*8/seg/1e6;
+}
+async function latencia(){
+  const v=[];
+  for(let i=0;i<5;i++){const t=performance.now(); await fetch('ping.txt?r='+Math.random(),{cache:'no-store'}); v.push(performance.now()-t);}
+  v.sort((a,b)=>a-b); return Math.round(v[2]);
+}
+let ocupado=false;
+async function medir(nome,btn){
+  if(ocupado)return;
+  if(!$('wifi').checked){alert('Primeiro confirme que está no Wi-Fi de casa (passo 1).');return;}
+  ocupado=true; document.querySelectorAll('#chips button').forEach(b=>b.disabled=true);
+  $('status').style.display='block'; $('stxt').textContent='Medindo: '+nome+'... fique parado uns segundos.'; $('prog').style.width='5%';
+  try{
+    const ms=await latencia(); $('prog').style.width='20%';
+    let v=await baixar('teste-1mb.bin',p=>$('prog').style.width=(20+p*20)+'%');
+    if(v>8){ const v2=await baixar('teste-8mb.bin',p=>$('prog').style.width=(40+p*60)+'%'); v=Math.max(v,v2); }
+    res[nome]={v:Math.round(v),ms};
+    btn.classList.add('feito');
+    $('stxt').textContent='Pronto: '+nome+'. Vá para o próximo cômodo.'; $('prog').style.width='100%';
+    mostra();
+  }catch(e){ $('stxt').textContent='Não deu pra medir. Confira a conexão e tente de novo.'; }
+  ocupado=false; document.querySelectorAll('#chips button').forEach(b=>b.disabled=false);
+}
+function nota(r){
+  if(r.v>=50&&r.ms<100)return['Ótimo','var(--ok)'];
+  if(r.v>=15)return['Bom','var(--bom)'];
+  if(r.v>=5)return['Fraco','var(--med)'];
+  return['Ruim','var(--alto)'];
+}
+function mostra(){
+  const nomes=COMODOS.filter(c=>res[c]);
+  $('tabcard').style.display='block';
+  $('tab').innerHTML=nomes.map(c=>{const r=res[c],[t,cor]=nota(r);return `<tr><td>${c}</td><td class="n">${r.v} Mbps</td><td class="n"><span class="tag" style="background:${cor}">${t}</span></td></tr>`;}).join('');
+  if(nomes.length<2)return;
+  const vs=nomes.map(c=>res[c].v), max=Math.max(...vs), min=Math.min(...vs);
+  const ref=res['Perto do roteador'];
+  const fracos=nomes.filter(c=>res[c].v<15);
+  let tit,txt,cor;
+  if(fracos.length===0){tit='Seu Wi-Fi está bem distribuído';cor='var(--ok)';txt='Todos os cômodos medidos ficaram bons. Se algo trava, pode ser o aparelho ou a hora do dia.';}
+  else if((ref&&ref.v>=15)||(!ref&&max>=2*Math.max(min,1))){tit='O sinal não chega bem em alguns cômodos';cor='var(--med)';txt='Perto do roteador a internet é boa, mas cai em: '+fracos.join(', ')+'. Isso costuma ser alcance do Wi-Fi, e repetidor ou rede mesh bem posicionados resolvem.';}
+  else{tit=ref?'A internet está lenta até perto do roteador':'A internet está lenta em todos os cômodos';cor='var(--alto)';txt='Quando a velocidade é baixa em todo lugar, o problema costuma ser o roteador ou o plano contratado, não o alcance.';}
+  if(!ref)txt+=' Meça também perto do roteador pra ter a comparação.';
+  const d=$('diag'); d.style.display='block'; d.style.background=cor; d.innerHTML=`<h2>${tit}</h2><p>${txt}</p>`;
+  const linhas=nomes.map(c=>c+': '+res[c].v+' Mbps ('+nota(res[c])[0].toLowerCase()+')').join('. ');
+  const msg='Oi! Vi no saquinho de pão e fiz o teste do Wi-Fi. '+linhas+'. Queria um orçamento pra melhorar o sinal.';
+  const b=$('orc'); b.href='https://wa.me/5519999007766?text='+encodeURIComponent(msg); b.style.display='block';
+}
+</script>
+</body>
+</html>
