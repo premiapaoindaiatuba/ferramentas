@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A sua casa está protegida? | Demonstração PremiaPão</title>
+<meta name="description" content="Responda 7 perguntas e descubra quais coberturas a sua casa precisa.">
+<style>
+  :root{--esc:#14324f;--des:#2f8fd8;--fundo:#f2f5f8;--texto:#17222d;--cinza:#66727e}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.45}
+  header{background:linear-gradient(160deg,#14324f,#1f4f78);color:#fff;padding:20px 18px 24px}
+  .marca{font-weight:800;letter-spacing:.06em;font-size:13px;color:#8cc8f5}
+  h1{margin:8px 0 6px;font-size:25px;line-height:1.2}
+  header p{margin:0;opacity:.85;font-size:15px}
+  main{max-width:560px;margin:0 auto;padding:16px}
+  .q{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .q p{margin:0 0 10px;font-size:15.5px;font-weight:600}
+  .ops{display:flex;gap:8px}
+  .ops button{flex:1;padding:10px 4px;border:1.5px solid #d3dbe2;background:#fff;border-radius:10px;font-size:15px;color:var(--texto)}
+  .ops button.on{border-color:var(--esc);background:var(--esc);color:#fff;font-weight:700}
+  .barra{height:6px;background:#dfe5ea;border-radius:6px;margin:4px 0 14px;overflow:hidden}
+  .barra i{display:block;height:100%;width:0;background:var(--des);transition:width .3s}
+  #res{display:none;background:var(--esc);border-radius:16px;padding:18px;color:#fff;margin-top:6px}
+  #res h2{margin:0 0 6px;font-size:21px}
+  #res p{margin:0 0 8px;font-size:15px;opacity:.92}
+  #res .cob{background:rgba(255,255,255,.09);border-radius:10px;padding:10px 12px;margin-top:8px}
+  #res .cob b{display:block;font-size:15.5px;color:#8cc8f5}
+  #res .cob span{font-size:14px;opacity:.9}
+  .btn{display:none;width:100%;text-align:center;padding:15px;border-radius:12px;font-size:16px;font-weight:700;text-decoration:none;margin-top:12px;background:var(--des);color:#fff}
+  .aviso{font-size:12.5px;color:var(--cinza);margin-top:12px}
+  footer{text-align:center;font-size:12px;color:var(--cinza);padding:16px 16px 28px}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">ABRIGO · CORRETORA DE SEGUROS</div>
+  <h1>A tempestade não avisa. A sua casa está protegida?</h1>
+  <p>7 perguntas sobre a sua casa. No fim você sabe o que perguntar ao corretor.</p>
+</header>
+<main>
+  <div class="barra"><i id="prog"></i></div>
+  <div id="lista"></div>
+  <div id="res"></div>
+  <a class="btn" id="orc" target="_blank" rel="noopener">Quero uma cotação feita pra minha casa</a>
+  <p class="aviso">Este teste não é uma cotação e não mostra preço. Coberturas, limites e valores dependem do imóvel e da seguradora, e só o corretor pode confirmar. Nenhum dado seu é gravado.</p>
+</main>
+<footer>Anúncio de demonstração · PremiaPão Indaiatuba</footer>
+<script>
+// [pergunta, cobertura sugerida se "Sim", explicação]
+const Q=[
+ ['Tem árvore grande perto do telhado ou do muro?','Vendaval e queda de árvore','Cobre o estrago quando o vento derruba árvore, telha ou muro.'],
+ ['Já queimou algum aparelho depois de queda de energia ou raio?','Danos elétricos','Paga o conserto ou a troca de aparelhos queimados por oscilação ou raio.'],
+ ['A casa fica vazia boa parte do dia ou quando você viaja?','Roubo e furto qualificado','Cobre bens levados com arrombamento.'],
+ ['Tem TV, notebook ou eletrodomésticos que custariam caro repor?','Conteúdo da casa','Protege o que está dentro, não só a construção.'],
+ ['Já aconteceu de cair granizo ou entrar água pelo telhado?','Granizo e danos ao telhado','Cobre telhas quebradas e o que estragar por causa disso.'],
+ ['Tem piscina, cachorro ou recebe visitas com frequência?','Responsabilidade civil','Cobre danos que você causar sem querer a vizinhos ou visitas.'],
+ ['Se o encanamento ou a fiação der problema, você teria a quem chamar na hora?','Assistência 24 horas','Encanador, eletricista e chaveiro sem custo extra, incluídos em muitos planos.'],
+];
+const r=Array(Q.length).fill(null);
+const $=id=>document.getElementById(id);
+$('lista').innerHTML=Q.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p><div class="ops" data-i="${i}"><button type="button" data-v="1">Sim</button><button type="button" data-v="0">Não</button></div></div>`).join('');
+document.querySelectorAll('.ops').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  r[+g.dataset.i]=+b.dataset.v;g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');upd();}));
+function upd(){
+  const feitas=r.filter(v=>v!==null).length;
+  $('prog').style.width=(feitas/Q.length*100)+'%';
+  if(feitas<Q.length)return;
+  const cob=Q.filter((q,i)=>i===6?r[i]===0:r[i]===1);
+  const res=$('res');res.style.display='block';
+  res.innerHTML=cob.length
+    ?`<h2>A sua casa pede ${cob.length} ${cob.length===1?'cobertura':'coberturas'}</h2><p>Leve esta lista quando for pedir a cotação:</p>`+cob.map(c=>`<div class="cob"><b>${c[1]}</b><span>${c[2]}</span></div>`).join('')
+    :`<h2>A sua casa tem pouca exposição</h2><p>Mesmo assim, incêndio e vendaval são as coberturas básicas que vale ter. Um corretor monta o plano mais simples pra você.</p>`;
+  const msg='Oi! Vi no saquinho de pão e fiz o teste da casa. '+(cob.length?'Deu que preciso de: '+cob.map(c=>c[1].toLowerCase()).join(', ')+'.':'Deu pouca exposição.')+' Pode me fazer uma cotação?';
+  const b=$('orc');b.href='https://wa.me/5519999007766?text='+encodeURIComponent(msg);b.style.display='block';
+  res.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
