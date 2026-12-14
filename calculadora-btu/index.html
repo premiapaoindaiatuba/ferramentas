@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qual ar condicionado eu preciso? | Demonstração PremiaPão</title>
+<meta name="description" content="Descubra em 30 segundos quantos BTUs o seu cômodo precisa.">
+<style>
+  :root{--esc:#0f3b57;--lar:#19a7ce;--sol:#f2a33a;--fundo:#f2f6f8;--texto:#17222b;--cinza:#66737d}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.45}
+  header{background:linear-gradient(160deg,#0f3b57,#145e86);color:#fff;padding:20px 18px 24px}
+  .marca{font-weight:800;letter-spacing:.06em;font-size:13px;color:#8fe1f7}
+  h1{margin:8px 0 6px;font-size:25px;line-height:1.2}
+  header p{margin:0;opacity:.85;font-size:15px}
+  main{max-width:560px;margin:0 auto;padding:16px}
+  .box{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .box h2{font-size:16px;margin:0 0 10px}
+  .ops{display:flex;gap:8px;flex-wrap:wrap}
+  .ops button{flex:1;min-width:70px;padding:11px 4px;border:1.5px solid #d3dce2;background:#fff;border-radius:10px;font-size:14px;color:var(--texto)}
+  .ops button.on{border-color:var(--esc);background:var(--esc);color:#fff;font-weight:700}
+  .med{display:flex;gap:10px;margin-top:12px}
+  .med label{flex:1;font-size:14px;color:var(--cinza)}
+  input[type=number]{width:100%;margin-top:4px;padding:10px;border:1.5px solid #d3dce2;border-radius:10px;font-size:18px;font-weight:700;color:var(--texto)}
+  .cont{display:flex;align-items:center;justify-content:space-between;padding:8px 0;font-size:15px}
+  .cont+.cont{border-top:1px solid #eef2f4}
+  .cont small{display:block;color:var(--cinza);font-size:12.5px}
+  .step{display:flex;align-items:center;gap:10px}
+  .step button{width:38px;height:38px;border-radius:50%;border:1.5px solid #d3dce2;background:#fff;font-size:20px;font-weight:700;color:var(--esc)}
+  .step b{min-width:22px;text-align:center;font-size:18px}
+  .res{background:var(--esc);color:#fff;border-radius:16px;padding:18px;text-align:center}
+  .res .t{font-size:15px;opacity:.85}
+  .res .v{display:block;font-size:44px;font-weight:800;color:#8fe1f7;line-height:1.1;margin:4px 0}
+  .res .c{font-size:14px;opacity:.85}
+  .btn{display:block;width:100%;text-align:center;padding:15px;border-radius:12px;font-size:16px;font-weight:700;text-decoration:none;margin-top:12px;background:var(--lar);color:#fff}
+  .aviso{font-size:12.5px;color:var(--cinza);margin-top:12px}
+  footer{text-align:center;font-size:12px;color:var(--cinza);padding:16px 16px 28px}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">BRISA · CLIMATIZAÇÃO</div>
+  <h1>Qual ar condicionado o seu cômodo precisa?</h1>
+  <p>Responda 3 perguntas e descubra a potência certa, sem gastar à toa.</p>
+</header>
+<main>
+  <div class="box">
+    <h2>1. Qual cômodo?</h2>
+    <div class="ops" id="com">
+      <button type="button" data-l="3" data-c="3" class="on">Quarto</button>
+      <button type="button" data-l="4" data-c="5">Sala</button>
+      <button type="button" data-l="3" data-c="3.5">Escritório</button>
+    </div>
+    <div class="med">
+      <label>Largura (m)<input id="larg" type="number" step="0.1" min="0" value="3" inputmode="decimal"></label>
+      <label>Comprimento (m)<input id="comp" type="number" step="0.1" min="0" value="3" inputmode="decimal"></label>
+    </div>
+  </div>
+  <div class="box">
+    <h2>2. Quem e o que fica no cômodo?</h2>
+    <div class="cont"><span>Pessoas<small>que costumam ficar juntas ali</small></span><span class="step"><button type="button" data-k="pes" data-d="-1">−</button><b id="pes">2</b><button type="button" data-k="pes" data-d="1">+</button></span></div>
+    <div class="cont"><span>Aparelhos ligados<small>TV, computador, videogame</small></span><span class="step"><button type="button" data-k="apa" data-d="-1">−</button><b id="apa">1</b><button type="button" data-k="apa" data-d="1">+</button></span></div>
+  </div>
+  <div class="box">
+    <h2>3. Bate sol da tarde nesse cômodo?</h2>
+    <div class="ops" id="sol">
+      <button type="button" data-s="0" class="on">Não</button>
+      <button type="button" data-s="1">Sim</button>
+    </div>
+  </div>
+
+  <div class="res">
+    <span class="t">O seu cômodo precisa de</span>
+    <span class="v" id="btu"></span>
+    <span class="c" id="calc"></span>
+  </div>
+
+  <a class="btn" id="orc" target="_blank" rel="noopener">Quero orçamento com instalação</a>
+  <p class="aviso">Estimativa pela regra usada no mercado: 600 BTUs por m² (800 com sol da tarde), mais 600 por pessoa a partir da segunda e 600 por aparelho. Pé direito alto, cozinha ou muita janela de vidro pedem mais. Um técnico confirma na visita. Nenhum dado seu é gravado.</p>
+</main>
+<footer>Anúncio de demonstração · PremiaPão Indaiatuba</footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:1});
+const TAM=[7500,9000,12000,18000,24000,30000,36000,48000,60000];
+let comodo='Quarto',sol=0,n={pes:2,apa:1};
+function calc(){
+  const a=Math.max(0,(+$('larg').value||0)*(+$('comp').value||0));
+  const bruto=a*(sol?800:600)+Math.max(0,n.pes-1)*600+n.apa*600;
+  const com=TAM.find(t=>t>=bruto)||TAM[TAM.length-1];
+  $('btu').textContent=com.toLocaleString('pt-BR')+' BTUs';
+  $('calc').textContent=fmt(a)+' m² · conta deu '+Math.round(bruto).toLocaleString('pt-BR')+' BTUs, arredondado pro modelo de loja';
+  const msg='Oi! Vi no saquinho de pão e fiz a conta do ar condicionado pro meu '+comodo.toLowerCase()+' ('+fmt(a)+' m², '+n.pes+' pessoas, '+(sol?'com':'sem')+' sol da tarde). Deu '+com.toLocaleString('pt-BR')+' BTUs. Pode me passar um orçamento com instalação?';
+  $('orc').href='https://wa.me/5519999007766?text='+encodeURIComponent(msg);
+}
+document.querySelectorAll('#com button').forEach(b=>b.onclick=()=>{
+  comodo=b.textContent;$('larg').value=b.dataset.l;$('comp').value=b.dataset.c;
+  document.querySelectorAll('#com button').forEach(x=>x.classList.remove('on'));b.classList.add('on');calc();});
+document.querySelectorAll('#sol button').forEach(b=>b.onclick=()=>{
+  sol=+b.dataset.s;document.querySelectorAll('#sol button').forEach(x=>x.classList.remove('on'));b.classList.add('on');calc();});
+document.querySelectorAll('.step button').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.k;n[k]=Math.max(k==='pes'?1:0,Math.min(10,n[k]+(+b.dataset.d)));$(k).textContent=n[k];calc();});
+document.querySelectorAll('input').forEach(i=>i.oninput=calc);
+calc();
+</script>
+</body>
+</html>
