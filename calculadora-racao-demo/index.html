@@ -95,7 +95,7 @@
   <a class="outra" id="btnIcs" href="#" download="lembrete-racao.ics">Usa outra agenda? Baixe o lembrete</a>
   <a class="btn zap" id="btnZap" href="#" target="_blank" rel="noopener">Pedir ração agora pelo WhatsApp</a>
 
-  <p class="aviso">O lembrete fica pra 3 dias antes de acabar, às 9h. Os valores são aproximados: o peso da ração no copo ou na caneca muda com o tamanho do grão. Siga sempre a quantidade indicada na embalagem ou pelo veterinário.</p>
+  <p class="aviso">O lembrete fica pra 3 dias antes de acabar, às 9h, com o WhatsApp e o telefone da loja. Os valores são aproximados: o peso da ração no copo ou na caneca muda com o tamanho do grão. Siga sempre a quantidade indicada na embalagem ou pelo veterinário.</p>
 </main>
 <footer>Demonstração, marca fictícia · PremiaPão Indaiatuba</footer>
 
@@ -108,6 +108,8 @@
   var LINK_CURTO = '';
   function zap(texto){ return WHATSAPP_LOJA ? 'https://wa.me/' + WHATSAPP_LOJA + '?text=' + encodeURIComponent(texto) : LINK_CURTO; }
   var NOME_LOJA = 'Pet Bigode';
+  // Telefone que aparece escrito no lembrete da agenda
+  var TELEFONE_LOJA = '(19) 99900-7766';
   var DIAS_ANTES = 3;
 
   var kg = 15, gPorMedida = 80, qtd = 2;
@@ -164,8 +166,9 @@
     var linkZap = zap(msgZap);
     $('btnZap').href = linkZap;
 
-    var titulo = 'Pedir ração';
-    var detalhes = 'A ração acaba por volta de ' + br(fim) + '. Peça na ' + NOME_LOJA + ' pelo WhatsApp: ' + zap('Oi, quero pedir ração (saco de ' + kg + ' kg).');
+    var titulo = 'Pedir ração na ' + NOME_LOJA;
+    var linkPedido = zap('Oi, quero pedir um saco de ração de ' + kg + ' kg');
+    var detalhes = 'Toque pra pedir pelo WhatsApp:\n' + linkPedido + '\n\nOu ligue: ' + TELEFONE_LOJA + '\n\nSua ração acaba por volta de ' + br(fim) + '.';
     var d = compacta(lembrete);
 
     var google = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
@@ -179,7 +182,7 @@
       'UID:racao-' + d + '-' + Date.now() + '@premiapao',
       'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z',
       'DTSTART:' + d + 'T090000','DTEND:' + d + 'T091500',
-      'SUMMARY:' + esc(titulo),'DESCRIPTION:' + esc(detalhes),
+      'SUMMARY:' + esc(titulo),'DESCRIPTION:' + esc(detalhes),'URL:' + linkPedido,
       'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:' + esc(titulo),'END:VALARM',
       'END:VEVENT','END:VCALENDAR'].join('\r\n');
     var icsUrl = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
