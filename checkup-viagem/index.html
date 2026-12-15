@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seu carro está pronto pra viagem? | Demonstração PremiaPão</title>
+<meta name="description" content="Responda 9 perguntas e veja o que o mecânico precisa olhar antes da estrada.">
+<style>
+  :root{--esc:#1f2329;--ver:#e0412f;--fundo:#f3f3f1;--texto:#1b1f24;--cinza:#68707a;--ok:#2e9e5b;--med:#e08a00;--alto:#d23c2f}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.45}
+  header{background:var(--esc);color:#fff;padding:20px 18px 24px}
+  .marca{font-weight:800;letter-spacing:.08em;font-size:13px;color:#ff8a7a}
+  h1{margin:8px 0 6px;font-size:25px;line-height:1.2}
+  header p{margin:0;opacity:.85;font-size:15px}
+  main{max-width:560px;margin:0 auto;padding:16px}
+  .q{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .q p{margin:0 0 10px;font-size:15.5px;font-weight:600}
+  .ops{display:flex;gap:8px}
+  .ops button{flex:1;padding:10px 4px;border:1.5px solid #d5d9dd;background:#fff;border-radius:10px;font-size:15px;color:var(--texto)}
+  .ops button.on{border-color:var(--esc);background:var(--esc);color:#fff;font-weight:700}
+  input[type=date]{width:100%;padding:10px;border:1.5px solid #d5d9dd;border-radius:10px;font-size:16px;font-family:inherit}
+  label.sem{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14.5px;color:var(--cinza)}
+  .barra{height:6px;background:#e3e5e7;border-radius:6px;margin:4px 0 14px;overflow:hidden}
+  .barra i{display:block;height:100%;width:0;background:var(--ver);transition:width .3s}
+  #res{display:none;border-radius:16px;padding:18px;color:#fff;margin-top:6px}
+  #res h2{margin:0 0 6px;font-size:22px}
+  #res p{margin:0 0 8px;font-size:15px}
+  #res ul{margin:8px 0 0;padding-left:20px;font-size:14.5px}
+  .prazo{background:rgba(255,255,255,.18);border-radius:10px;padding:10px 12px;margin-top:10px;font-weight:700}
+  .btn{display:none;width:100%;text-align:center;padding:15px;border-radius:12px;font-size:16px;font-weight:700;text-decoration:none;margin-top:12px;background:#25d366;color:#fff}
+  .aviso{font-size:12.5px;color:var(--cinza);margin-top:12px}
+  footer{text-align:center;font-size:12px;color:var(--cinza);padding:16px 16px 28px}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">TORQUE · CENTRO AUTOMOTIVO</div>
+  <h1>Seu carro está pronto pra viagem?</h1>
+  <p>9 perguntas sobre o que você percebe no dia a dia. No fim, você vê o que o mecânico precisa olhar antes da estrada.</p>
+</header>
+<main>
+  <div class="q"><p>Quando você vai viajar?</p>
+    <input type="date" id="data">
+    <label class="sem"><input type="checkbox" id="semdata"> Ainda não tenho data</label>
+  </div>
+  <div class="barra"><i id="prog"></i></div>
+  <div id="lista"></div>
+  <div id="res"></div>
+  <a class="btn" id="zap" target="_blank" rel="noopener">Agendar check-up pelo WhatsApp</a>
+  <p class="aviso">Este teste não substitui a inspeção de um mecânico. Ele só aponta o que vale a pena pedir pra olhar. Nenhum dado seu é gravado.</p>
+</main>
+<footer>Anúncio de demonstração · PremiaPão Indaiatuba</footer>
+<script>
+// [pergunta, o que olhar, gravidade: 2 = vermelho, 1 = amarelo]
+const Q=[
+ ['Acende alguma luz de alerta no painel?','luz de alerta no painel',2],
+ ['O freio faz barulho, puxa pro lado ou o pedal está mais baixo que antes?','freios',2],
+ ['Algum pneu está liso, com bolha ou tem mais de 5 anos?','pneus',2],
+ ['O ponteiro de temperatura sobe mais que o normal ou você já completou água do radiador?','arrefecimento (radiador)',2],
+ ['A última revisão ou troca de óleo foi há mais de 6 meses ou 10 mil km?','troca de óleo e filtros',1],
+ ['O volante treme ou o carro puxa pro lado em reta?','alinhamento e balanceamento',1],
+ ['A bateria tem mais de 2 anos ou o carro demora pra pegar?','bateria',1],
+ ['A palheta deixa risco no vidro ou tem alguma lâmpada queimada?','palhetas e lâmpadas',1],
+ ['O ar condicionado não gela bem ou tem cheiro ruim?','ar condicionado',1],
+];
+const r=Array(Q.length).fill(null);
+const $=id=>document.getElementById(id);
+$('lista').innerHTML=Q.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p><div class="ops" data-i="${i}"><button type="button" data-v="1">Sim</button><button type="button" data-v="0">Não</button><button type="button" data-v="0.5">Não sei</button></div></div>`).join('');
+document.querySelectorAll('.ops').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  r[+g.dataset.i]=+b.dataset.v;g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');upd();}));
+$('data').onchange=()=>{$('semdata').checked=false;upd();};
+$('semdata').onchange=upd;
+const fmt=d=>d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+function upd(){
+  const feitas=r.filter(v=>v!==null).length;
+  $('prog').style.width=(feitas/Q.length*100)+'%';
+  if(feitas<Q.length)return;
+  const vermelho=Q.filter((q,i)=>q[2]===2&&r[i]===1).map(q=>q[1]);
+  const amarelo=Q.filter((q,i)=>(q[2]===1&&r[i]===1)||r[i]===0.5).map(q=>q[1]);
+  let nivel,cor,txt;
+  if(vermelho.length){nivel='Sinal vermelho';cor='var(--alto)';txt='Apareceu sinal de problema. Não pegue estrada antes de um mecânico olhar o carro.';}
+  else if(amarelo.length){nivel='Sinal amarelo';cor='var(--med)';txt='Nada urgente apareceu, mas tem item vencido ou que você não soube responder. Vale olhar antes da viagem.';}
+  else{nivel='Sinal verde';cor='var(--ok)';txt='Pelo que você respondeu, o carro parece em dia. Um check-up rápido antes da estrada confirma.';}
+  const olhar=[...vermelho,...amarelo];
+  let prazo='',dataTxt='';
+  const v=$('data').value;
+  if(v&&!$('semdata').checked){
+    const dv=new Date(v+'T12:00:00'),hoje=new Date();hoje.setHours(12,0,0,0);
+    const dias=Math.round((dv-hoje)/864e5);
+    if(dias>=0){
+      const ate=new Date(dv);ate.setDate(ate.getDate()-3);if(ate<hoje)ate.setTime(hoje.getTime());
+      dataTxt=fmt(dv);
+      prazo=`<div class="prazo">Faltam ${dias} dia${dias===1?'':'s'} pra viagem. Agende o check-up até ${fmt(ate)}${dias<=3?' (o quanto antes)':''}.</div>`;
+    }
+  }
+  const res=$('res');res.style.display='block';res.style.background=cor;
+  res.innerHTML=`<h2>${nivel}</h2><p>${txt}</p>`+(olhar.length?`<p><b>Peça pro mecânico olhar:</b></p><ul>${olhar.map(a=>'<li>'+a+'</li>').join('')}</ul>`:'')+prazo;
+  const msg='Oi! Vi no saquinho de pão e fiz o teste do carro. Deu "'+nivel+'"'+(olhar.length?' ('+olhar.join(', ')+')':'')+'.'+(dataTxt?' Vou viajar dia '+dataTxt+'.':'')+' Queria agendar um check-up.';
+  const b=$('zap');b.href='https://wa.me/5519999007766?text='+encodeURIComponent(msg);b.style.display='block';
+  res.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>

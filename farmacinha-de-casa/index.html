@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A farmacinha da sua casa está completa? | Demonstração PremiaPão</title>
+<meta name="description" content="Marque o que você tem em casa e veja o que falta na sua farmacinha.">
+<style>
+  :root{--teal:#1f605c;--coral:#e26054;--menta:#e3f2ec;--texto:#1b2b29;--cinza:#66766f}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--menta);color:var(--texto);line-height:1.45}
+  header{background:var(--teal);color:#fff;padding:20px 18px 24px}
+  .marca{font-weight:800;letter-spacing:.08em;font-size:13px;color:#ffb3aa}
+  h1{margin:8px 0 6px;font-size:25px;line-height:1.2}
+  header p{margin:0;opacity:.9;font-size:15px}
+  main{max-width:560px;margin:0 auto;padding:16px}
+  .grupo{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--teal);margin:14px 4px 8px}
+  .item{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 3px rgba(0,0,0,.05);cursor:pointer;user-select:none;font-size:15.5px}
+  .item i{flex:0 0 28px;height:28px;border-radius:50%;border:2.5px solid #c9d6d1;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:800}
+  .item.on i{background:var(--teal);border-color:var(--teal)}
+  .item.on i::after{content:"✓"}
+  .item small{display:block;color:var(--cinza);font-size:12.5px}
+  .ver{display:block;width:100%;padding:15px;border:0;border-radius:12px;font-size:16px;font-weight:700;background:var(--teal);color:#fff;margin-top:14px}
+  #res{display:none;border-radius:16px;padding:18px;background:#fff;margin-top:14px;border-top:6px solid var(--coral)}
+  #res h2{margin:0 0 6px;font-size:22px;color:var(--teal)}
+  #res p{margin:0 0 8px;font-size:15px}
+  #res ul{margin:6px 0 0;padding-left:20px;font-size:15px;color:var(--coral);font-weight:600}
+  .btn{display:none;width:100%;text-align:center;padding:15px;border-radius:12px;font-size:16px;font-weight:700;text-decoration:none;margin-top:12px;background:#25d366;color:#fff}
+  .aviso{font-size:12.5px;color:var(--cinza);margin-top:12px}
+  footer{text-align:center;font-size:12px;color:var(--cinza);padding:16px 16px 28px}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">CAMOMILA · FARMÁCIA DO BAIRRO</div>
+  <h1>A farmacinha da sua casa está completa?</h1>
+  <p>Toque no que você tem em casa. No fim, aparece o que está faltando.</p>
+</header>
+<main>
+  <div id="lista"></div>
+  <button class="ver" id="ver" type="button">Ver o que falta</button>
+  <div id="res"></div>
+  <a class="btn" id="zap" target="_blank" rel="noopener">Pedir o que falta pelo WhatsApp</a>
+  <p class="aviso">Lista de itens básicos de primeiros cuidados. Remédios só com orientação do seu médico ou farmacêutico. Nenhum dado seu é gravado.</p>
+</main>
+<footer>Anúncio de demonstração · PremiaPão Indaiatuba</footer>
+<script>
+const G=[
+ ['MEDIR E CUIDAR',[['Termômetro'],['Soro fisiológico','pra limpar machucado, nariz e olhos'],['Álcool 70%'],['Bolsa térmica ou compressa de gel','quente ou fria']]],
+ ['CURATIVOS',[['Curativos adesivos'],['Gaze'],['Esparadrapo ou fita micropore'],['Algodão'],['Atadura'],['Tesoura sem ponta'],['Luvas descartáveis']]],
+ ['VERÃO',[['Protetor solar'],['Repelente'],['Hidratante pós sol']]],
+];
+const $=id=>document.getElementById(id);
+let html='',n=0;
+G.forEach(([g,its])=>{html+=`<div class="grupo">${g}</div>`;its.forEach(([t,s])=>{html+=`<div class="item" data-t="${t}"><i></i><div>${t}${s?'<small>'+s+'</small>':''}</div></div>`;n++;});});
+$('lista').innerHTML=html;
+document.querySelectorAll('.item').forEach(e=>e.onclick=()=>e.classList.toggle('on'));
+$('ver').onclick=()=>{
+  const falta=[...document.querySelectorAll('.item:not(.on)')].map(e=>e.dataset.t);
+  const tem=n-falta.length;
+  const res=$('res');res.style.display='block';
+  let h;
+  if(!falta.length){h=`<h2>Farmacinha completa!</h2><p>Você tem os ${n} itens. Aproveite e confira a validade de tudo, inclusive dos remédios da caixa.</p>`;}
+  else{h=`<h2>Você tem ${tem} de ${n} itens</h2><p>Está faltando:</p><ul>${falta.map(f=>'<li>'+f+'</li>').join('')}</ul><p style="margin-top:10px">Aproveite e confira a validade do que já tem, inclusive dos remédios da caixa.</p>`;}
+  res.innerHTML=h;
+  const b=$('zap');
+  if(falta.length){
+    const msg='Oi! Vi no saquinho de pão e fiz o teste da farmacinha. Está faltando '+falta.join(', ')+'. Vocês entregam?';
+    b.href='https://wa.me/5519999007766?text='+encodeURIComponent(msg);b.style.display='block';
+  }else b.style.display='none';
+  res.scrollIntoView({behavior:'smooth',block:'start'});
+};
+</script>
+</body>
+</html>

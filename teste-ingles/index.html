@@ -62,14 +62,14 @@
 <footer>Anúncio de demonstração · PremiaPão Indaiatuba</footer>
 <script>
 const Q=[
- ["Complete: \"My name ___ Ana.\"",["is","are","am"],0],
+ ["Complete: \"My name ___ Ana.\"",["are","am","is"],2],
  ["What does \"I'm hungry\" mean?",["Estou com fome","Estou com frio","Estou cansado"],0],
  ["Complete: \"She ___ to work every day.\"",["go","goes","going"],1],
- ["Complete: \"Yesterday I ___ a great movie.\"",["see","saw","seen"],1],
- ["Complete: \"There aren't ___ apples left.\"",["some","any","much"],1],
- ["Complete: \"I've lived here ___ 2015.\"",["for","since","during"],1],
+ ["Complete: \"Yesterday I ___ a great movie.\"",["saw","see","seen"],0],
+ ["Complete: \"There aren't ___ apples left.\"",["some","much","any"],2],
+ ["Complete: \"I've lived here ___ 2015.\"",["since","for","during"],0],
  ["Complete: \"If I ___ more time, I would travel.\"",["have","had","will have"],1],
- ["Complete: \"By next year, she ___ her degree.\"",["will finish","will have finished","has finished"],1]
+ ["Complete: \"By next year, she ___ her degree.\"",["will finish","has finished","will have finished"],2]
 ];
 let i=0,acertos=0;
 const card=document.getElementById('card'),prog=document.getElementById('prog');
