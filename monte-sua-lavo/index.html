@@ -124,7 +124,7 @@ footer{text-align:center;font-size:13px;color:var(--cinza);padding:18px 16px 30p
       <div class="cdet"><div><b id="ncasa">0</b><span>casas</span></div><div><b id="napt">0</b><span>apartamentos</span></div></div>
       <div class="escolhidas" id="escolhidas">Nenhuma região marcada</div>
     </div>
-    <p class="fonte">Fonte: IBGE, Censo 2022 (domicílios particulares ocupados). Regiões aproximadas, desenhadas a partir dos setores do Censo.</p>
+    <p class="fonte">Fonte: IBGE, Censo 2022 (domicílios particulares ocupados). Casas incluem as de condomínio. Regiões aproximadas, desenhadas a partir dos setores do Censo.</p>
   </section>
 
   <!-- 3. Lojas -->
@@ -207,7 +207,7 @@ function toggle(k){sel.has(k)?sel.delete(k):sel.add(k);
   document.querySelectorAll('.rot').forEach(t=>t.classList.toggle('on',sel.has(t.dataset.k)));
   const t=soma();$('ndom').textContent=fmt(t.dom);$('ncasa').textContent=fmt(t.casa);$('napt').textContent=fmt(t.apto);
   $('escolhidas').textContent=sel.size?nomes():'Nenhuma região marcada';atual()}
-function soma(){let t={dom:0,casa:0,apto:0};D.R.forEach(r=>{if(sel.has(r.k)){t.dom+=r.dom;t.casa+=r.casa;t.apto+=r.apto}});return t}
+function soma(){let t={dom:0,casa:0,apto:0};D.R.forEach(r=>{if(sel.has(r.k)){t.dom+=r.dom;t.casa+=r.dom-r.apto;t.apto+=r.apto}});return t}
 function nomes(){const n=D.R.filter(r=>sel.has(r.k)).map(r=>r.n);return n.join(' · ')}
 
 /* navegação */
