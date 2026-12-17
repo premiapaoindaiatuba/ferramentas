@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quantas horas você já dormiu nesse colchão? | Demonstração PremiaPão</title>
+<meta name="description" content="Descubra em 1 minuto se está na hora de trocar e por qual colchão começar a testar.">
+<style>
+@font-face{font-family:Baloo;src:url(baloo-2-latin-wght-normal.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--noite:#232a5c;--lua:#ffd98a;--fundo:#eef0fa;--tx:#22264a;--cinza:#5c6183;--bd:#cfd3ea;--ac:#4a55b8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--tx);font:17px/1.4 Baloo,system-ui,sans-serif}
+header{background:var(--noite);color:#fff;padding:18px 20px 0;text-align:center}
+.marca{display:flex;gap:8px;align-items:center;justify-content:center;font-weight:700;font-size:18px;color:var(--lua)}
+h1{font-size:28px;line-height:1.12;margin:12px auto 2px;max-width:420px;font-weight:700;text-wrap:balance}
+.horas{font-size:68px;font-weight:800;line-height:1;color:var(--lua);margin-top:10px;font-variant-numeric:tabular-nums}
+.horas small{font-size:26px;font-weight:700}
+.eq{min-height:26px;margin:2px 0 8px}
+.ctrl{max-width:420px;margin:0 auto}
+.ctrl label{display:flex;justify-content:space-between;font-weight:600}
+input[type=range]{width:100%;height:36px;accent-color:var(--lua);margin:0}
+header svg{display:block;width:100%;max-width:440px;margin:0 auto}
+main{max-width:520px;margin:0 auto;padding:22px 18px 10px}
+section{margin-bottom:26px}
+h2{font-size:21px;line-height:1.2;margin:0 0 10px;font-weight:700}
+.linha{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--bd)}
+.linha[hidden]{display:none}.linha span{flex:1;line-height:1.25}
+.sn{display:flex;gap:6px}
+button{font:600 17px/1.15 Baloo,system-ui,sans-serif;color:var(--tx);background:#fff;border:1.5px solid var(--bd);border-radius:12px;min-height:46px;padding:6px 12px;cursor:pointer}
+.sn button{min-width:56px}
+button[aria-pressed=true]{background:var(--noite);border-color:var(--noite);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f0a92e;outline-offset:2px}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gr.q{grid-template-columns:repeat(4,1fr)}.gr.q button{padding:6px 2px}
+.sub{font-weight:600;margin:14px 0 6px}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;font-weight:700;font-size:19px;padding:14px;border-radius:14px;border:0;background:var(--ac);color:#fff;min-height:54px}
+#falta{color:#a12c2c;font-weight:600;min-height:24px;margin:8px 0 0;text-align:center}
+#res{display:none;background:#fff;border-radius:20px;padding:20px;scroll-margin-top:12px}
+.sinal{display:inline-block;font-weight:700;padding:4px 14px;border-radius:99px;color:#fff}
+.vermelho{background:#b3302f}.amarelo{background:#8a5a00}.verde{background:#23703f}
+#res h2{font-size:26px;margin:10px 0 6px}
+#res p{margin:0 0 12px}
+.dens{border-top:1px solid var(--bd);padding-top:14px;margin-top:4px}
+.dens b.n{display:block;font-size:38px;line-height:1.1;color:var(--ac);font-weight:800}
+.zap{background:#157a43;margin-top:6px}.ag{background:#fff;color:var(--ac);border:2px solid var(--ac);margin-top:10px}
+.aviso{font-size:14.5px;color:var(--cinza)}
+footer{text-align:center;font-size:14px;color:var(--cinza);padding:6px 18px 28px}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca"><svg viewBox="0 0 24 24" style="width:22px;margin:0" aria-hidden="true"><path fill="#ffd98a" d="M15 2a10 10 0 1 0 7 15A9 9 0 0 1 15 2z"/></svg>Lua Mansa Colchões</div>
+  <h1>Quantas horas você já dormiu nesse colchão?</h1>
+  <div aria-live="polite"><div class="horas"><span id="h"></span> <small>horas</small></div><div class="eq" id="eq"></div></div>
+  <div class="ctrl"><label for="anos"><span>Idade do colchão</span><span id="an"></span></label>
+  <input type="range" id="anos" min="1" max="20" value="8"></div>
+  <svg viewBox="0 0 440 128" aria-hidden="true">
+    <rect x="22" y="14" width="18" height="114" rx="9" fill="#8a6b4f"/><rect x="400" y="50" width="18" height="78" rx="9" fill="#8a6b4f"/>
+    <rect x="30" y="100" width="380" height="15" rx="5" fill="#a88565"/>
+    <path id="corpo" fill="#f4f2ff"/><path id="faixa" fill="none" stroke="#b9bfe6" stroke-width="3"/>
+    <rect id="trav" x="52" y="22" width="78" height="26" rx="13" fill="#ffd98a"/>
+  </svg>
+</header>
+<main>
+  <section><h2>Quem dorme nele?</h2>
+    <div class="gr" data-k="quem"><button data-v="1">Só eu</button><button data-v="2">Eu e mais alguém</button></div>
+    <div id="p1" hidden><div class="sub">Seu peso</div><div class="gr" data-k="p1"></div></div>
+    <div id="p2" hidden><div class="sub">Peso da outra pessoa</div><div class="gr" data-k="p2"></div></div>
+  </section>
+  <section id="sint"><h2>E como ele está hoje?</h2></section>
+  <section><h2>Qual tamanho você quer?</h2>
+    <div class="gr q" data-k="tam"><button data-v="solteiro">Solteiro</button><button data-v="casal">Casal</button><button data-v="queen">Queen</button><button data-v="king">King</button></div>
+  </section>
+  <button class="btn" id="ver">Ver meu resultado</button>
+  <p id="falta" role="alert"></p>
+  <section id="res" tabindex="-1">
+    <span class="sinal" id="sinal"></span><h2 id="tit"></h2><p id="txt"></p>
+    <div class="dens"><span id="dl"></span><b class="n" id="dn"></b><p id="dt"></p></div>
+    <a class="btn zap" id="zap" target="_blank" rel="noopener">Quero testar na loja</a>
+    <a class="btn ag" id="ag">Me lembrar daqui a 1 ano</a>
+  </section>
+  <p class="aviso">A conta considera 8 horas por noite. A densidade é um ponto de partida pra colchão de espuma. Colchão de mola segue outra regra, então venha deitar e testar. Suas respostas ficam no seu celular e só vão pra loja se você tocar no botão do WhatsApp.</p>
+</main>
+<footer>Demonstração, marca fictícia. PremiaPão Indaiatuba</footer>
+<script>
+// ===== O QUE A LOJA PODE AJUSTAR =====
+var WHATSAPP='5519999007766', LOJA='Lua Mansa Colchões';
+var PESOS=[['Até 60 kg','D23'],['61 a 80 kg','D28'],['81 a 100 kg','D33'],['Mais de 100 kg','D45']]; // faixa de peso e densidade
+var IDADE_ATENCAO=7, IDADE_TROCA=10; // anos
+var SINTOMAS=[ // pergunta, pontos, como aparece no WhatsApp
+ ['Afundou em algum lugar?',4,'afundado'],
+ ['Faz barulho quando você se mexe?',1,'fazendo barulho'],
+ ['Você sente quando o outro vira?',1,'balança quando o outro vira'],
+ ['Você dorme melhor fora de casa?',1,'durmo melhor fora de casa']];
+// =====================================
+var $=function(i){return document.getElementById(i)},R={},S=[];
+SINTOMAS.forEach(function(s,i){var d=document.createElement('div');d.className='linha';d.innerHTML='<span id="s'+i+'">'+s[0]+'</span><div class="sn" role="group" aria-labelledby="s'+i+'"><button data-v="1">Sim</button><button data-v="0">Não</button></div>';$('sint').appendChild(d);liga(d,function(v){S[i]=+v})});
+['p1','p2'].forEach(function(k){document.querySelector('[data-k='+k+']').innerHTML=PESOS.map(function(p,i){return '<button data-v="'+i+'">'+p[0]+'</button>'}).join('')});
+document.querySelectorAll('[data-k]').forEach(function(g){liga(g,function(v){R[g.dataset.k]=v;if(g.dataset.k=='quem'){$('p1').hidden=false;$('p2').hidden=v!='2';$('s2').parentNode.hidden=v!='2'}})});
+function liga(g,f){g.querySelectorAll('button').forEach(function(b){b.type='button';b.setAttribute('aria-pressed','false');b.onclick=function(){g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x==b)});f(b.dataset.v);$('falta').textContent='';if($('res').style.display=='block')mostra(false)}})}
+function idade(){var a=+$('anos').value,h=a*365*8,m=Math.round(h/24/365*12),y=Math.floor(m/12),r=m%12,t=[];
+ if(y)t.push(y+(y>1?' anos':' ano'));if(r)t.push(r+(r>1?' meses':' mês'));
+ $('h').textContent=h.toLocaleString('pt-BR');$('an').textContent=a+(a>1?' anos':' ano')+(a==20?' ou mais':'');$('eq').textContent='São '+t.join(' e ')+' da sua vida deitado nele.';
+ var f=Math.min(30,Math.max(0,(a-2)*1.9)),c=44+f*1.5;
+ $('corpo').setAttribute('d','M50 44 Q220 '+(44+f*2)+' 390 44 Q402 44 402 56 V90 Q402 101 390 101 H50 Q38 101 38 90 V56 Q38 44 50 44Z');
+ $('faixa').setAttribute('d','M40 72 Q220 '+(72+f*.9)+' 400 72');$('trav').setAttribute('transform','translate(0 '+f*.5+') rotate('+f*.35+' 91 35)');
+ if($('res').style.display=='block')mostra(false)}
+$('anos').oninput=idade;
+$('ver').onclick=function(){
+ var f='';if(!R.quem)f='Conte quem dorme nele.';
+ if(!f&&(!R.p1||(R.quem=='2'&&!R.p2)))f='Escolha a faixa de peso.';
+ if(!f)for(var i=0;i<SINTOMAS.length;i++)if(S[i]===undefined&&!(i==2&&R.quem=='1')){f='Responda como o colchão está hoje.';break}
+ if(!f&&!R.tam)f='Escolha o tamanho.';
+ $('falta').textContent=f;if(!f)mostra(true)};
+function mostra(rola){
+ if(R.quem=='2'&&!R.p2){$('res').style.display='none';return}
+ var a=+$('anos').value,p=a>=IDADE_TROCA?2:a>=IDADE_ATENCAO?1:0,q=[];
+ SINTOMAS.forEach(function(s,i){if(S[i]&&!(i==2&&R.quem=='1')){p+=s[1];q.push(s[2])}});
+ var n=p>=4?2:p>=2?1:0;
+ $('sinal').className='sinal '+['verde','amarelo','vermelho'][n];$('sinal').textContent=['Sinal verde','Sinal amarelo','Sinal vermelho'][n];
+ $('tit').textContent=['Seu colchão ainda está bem.','Comece a pesquisar com calma.','Está na hora de trocar.'][n];
+ $('txt').textContent=['Não precisa trocar agora. Coloque um lembrete e confira de novo daqui a 1 ano.','Ele já dá sinais de cansaço. Dá tempo de testar sem pressa, antes de precisar correr.','Pelo que você contou, ele já entregou o que tinha. Venha deitar em alguns e sentir a diferença.'][n];
+ var i1=+R.p1,i2=R.quem=='2'?+R.p2:i1,m=Math.max(i1,i2),dif=Math.abs(i1-i2),D=PESOS[m][1];
+ $('dl').textContent='Na espuma, comece testando pela densidade';$('dn').textContent=D;
+ $('dt').textContent=dif?'Vocês têm pesos diferentes. A conta usa a pessoa mais pesada, e o colchão pode parecer firme pra outra. Venham testar juntos.':R.quem=='2'?'Serve como ponto de partida pros dois. Venham testar juntos.':'É o ponto de partida pro seu peso. Deite uns minutos antes de decidir.';
+ var t='Oi! Vi no saquinho de pão e fiz o teste do colchão.\nO meu tem '+a+(a>1?' anos':' ano')+(a==20?' ou mais':'')+'.'+(q.length?'\nComo ele está: '+q.join(', ')+'.':'')+'\nDeu '+$('sinal').textContent.toLowerCase()+'.\nQuero testar colchão '+({solteiro:'de solteiro',casal:'de casal',queen:'queen',king:'king'})[R.tam]+', '+(R.quem=='2'?'pra 2 pessoas':'pra 1 pessoa')+(dif?' com pesos diferentes':'')+'. Na espuma, deu '+D+'.';
+ $('zap').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(t);
+ $('ag').style.display=n?'none':'block';agenda();
+ $('res').style.display='block';if(rola){$('res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});$('res').focus({preventScroll:true})}}
+function agenda(){var d=new Date();d.setFullYear(d.getFullYear()+1);var s=d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2),
+ T='Conferir meu colchão',X='Refaça o teste: '+location.href.split('#')[0]+'\nFale com a '+LOJA+': https://wa.me/'+WHATSAPP,
+ ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1),A=$('ag');
+ if(ios){var e=function(x){return x.replace(/([\\;,])/g,'\\$1').replace(/\n/g,'\\n')};
+  A.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PremiaPao//Colchao//PT','BEGIN:VEVENT','UID:colchao-'+Date.now()+'@premiapao','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z','DTSTART:'+s+'T100000','DTEND:'+s+'T101500','SUMMARY:'+e(T),'DESCRIPTION:'+e(X),'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:'+e(T),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n'))}
+ else{A.target='_blank';A.rel='noopener';A.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(T)+'&dates='+s+'T100000/'+s+'T101500&ctz=America/Sao_Paulo&details='+encodeURIComponent(X)}}
+idade();
+</script>
+</body>
+</html>
